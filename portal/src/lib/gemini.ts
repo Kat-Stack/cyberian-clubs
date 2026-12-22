@@ -115,7 +115,7 @@ async function doSynthesis(opts: {
     .where(eq(signals.hidden, 0))
     .orderBy(asc(signals.createdAt));
 
-  const nextVersion = (latestChronicle?.version ?? 0) + 1;
+  const nextVersion = Math.max(0, latestChronicle?.version ?? 0) + 1;
   const modelName = getGeminiModel();
 
   const formattedNewSignals = pendingSignals
@@ -132,7 +132,7 @@ async function doSynthesis(opts: {
     .map((s) => `- @${s.handle} (${s.origin}/${s.kind}): "${s.text}"`)
     .join("\n");
 
-  const prompt = `You are the living Narrative Synthesizer for CYBERIA — a decentralized cybernetic culture, collective organism (Plur), and open-source documentary film being created live on stream across Austin (ATX) and the wider internet (NET).
+  const prompt = `You are the living Narrative Synthesizer for CYBERIA — a decentralized cybernetic culture, collective organism (Plur), and open-source documentary film being created live on stream across Austin (ATX) and wider CYBERIA nodes worldwide.
 
 Philosophy & tone:
 - Cyberia belongs to nobody and everybody (anti-IP, open culture).
@@ -155,7 +155,7 @@ Rewrite the living Narrative of Cyberia for Edition v${nextVersion}.
 - headline: punchy all-caps zine dispatch title (max 70 chars), prefixed with "EDITION ${String(nextVersion).padStart(2, "0")} // ".
 - narrative: 3 to 4 crisp paragraphs (separated by blank lines) evolving Cyberia's collective identity based on the actual signals above. Reflect both what just happened and what kind of Plur is emerging.
 - threads: 3 to 6 short motif tags (2–5 words each) currently shaping the Understanding Space.
-- quests: 3 to 4 concrete, exciting Open Quests telling ATX locals and remote NET Cyberians what to film, stream, score, or create next to push our 10–20 minute collective documentary forward.`;
+- quests: 3 to 4 concrete, exciting Open Quests telling ATX locals and wider CYBERIA nodes what to film, stream, score, or create next to push our 10–20 minute collective documentary forward.`;
 
   const ai = new GoogleGenAI({ apiKey });
 

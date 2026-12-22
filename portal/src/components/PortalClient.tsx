@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
+  formatVersionTag,
   MAX_HANDLE_LENGTH,
   MAX_SIGNAL_LENGTH,
   SIGNAL_KINDS,
@@ -10,6 +11,7 @@ import {
   type SignalOrigin,
 } from "@/lib/constants";
 import { ChronicleDiffView } from "@/components/ChronicleDiffView";
+import { FoundingTapeViewer } from "@/components/FoundingTapeViewer";
 
 interface Chronicle {
   id: number;
@@ -49,7 +51,7 @@ interface PortalState {
     threshold: number;
     uniqueNodes: number;
     atxCount: number;
-    netCount: number;
+    cyberiaCount: number;
     geminiModel: string;
     geminiConfigured: boolean;
   };
@@ -118,8 +120,10 @@ export default function PortalClient() {
       const savedHandle = localStorage.getItem("cyberia_handle");
       const savedOrigin = localStorage.getItem("cyberia_origin");
       if (savedHandle) setHandle(savedHandle);
-      if (savedOrigin === "ATX" || savedOrigin === "NET") {
+      if (savedOrigin === "ATX" || savedOrigin === "CYBERIA") {
         setOrigin(savedOrigin);
+      } else if (savedOrigin === "NET") {
+        setOrigin("CYBERIA");
       }
     } catch {
       // ignore storage errors
@@ -129,24 +133,37 @@ export default function PortalClient() {
     return () => clearInterval(interval);
   }, [fetchState]);
 
+  const publicChronicles = useMemo(() => {
+    if (!state) return [];
+    return state.chronicles.filter((c) => c.version >= 0);
+  }, [state]);
+
+  const hasEasterEggTape = useMemo(() => {
+    if (!state) return false;
+    return state.chronicles.some((c) => c.version === -1);
+  }, [state]);
+
   const activeChronicle = useMemo(() => {
     if (!state || state.chronicles.length === 0) return null;
-    if (selectedVersion === null) return state.chronicles[0];
+    if (selectedVersion === null) {
+      return state.latestChronicle ?? publicChronicles[0] ?? state.chronicles[0];
+    }
     return (
       state.chronicles.find((c) => c.version === selectedVersion) ??
+      state.latestChronicle ??
       state.chronicles[0]
     );
-  }, [state, selectedVersion]);
+  }, [state, selectedVersion, publicChronicles]);
 
   const previousChronicle = useMemo(() => {
-    if (!state || !activeChronicle) return null;
-    const idx = state.chronicles.findIndex(
+    if (!state || !activeChronicle || activeChronicle.version <= 0) return null;
+    const idx = publicChronicles.findIndex(
       (c) => c.version === activeChronicle.version
     );
-    // state.chronicles is sorted DESC, so previous edition is idx + 1
-    if (idx < 0 || idx + 1 >= state.chronicles.length) return null;
-    return state.chronicles[idx + 1];
-  }, [state, activeChronicle]);
+    // publicChronicles is sorted DESC, so previous edition is idx + 1
+    if (idx < 0 || idx + 1 >= publicChronicles.length) return null;
+    return publicChronicles[idx + 1];
+  }, [state, activeChronicle, publicChronicles]);
 
   const filteredSignals = useMemo(() => {
     if (!state) return [];
@@ -273,7 +290,7 @@ export default function PortalClient() {
                 </span>
               </div>
               <p className="font-mono-tech text-[10px] tracking-[0.16em] text-[#8f9bb8] uppercase">
-                ACCRU · ATX ↔ NET · OPEN TELEOLOGICAL FREQUENCY
+                ACCRU · ATX ↔ CYBERIA · OPEN TELEOLOGICAL FREQUENCY
               </p>
             </div>
           </div>
@@ -291,7 +308,7 @@ export default function PortalClient() {
                   ATX {state.stats.atxCount}
                 </span>
                 <span className="px-2 py-1 bg-[#0e121b] border border-[#252e46] text-[#f3f6ff]">
-                  NET {state.stats.netCount}
+                  CYBERIA {state.stats.cyberiaCount}
                 </span>
               </div>
             )}
@@ -400,9 +417,25 @@ export default function PortalClient() {
                   </span>
                 </div>
 
-                {state && state.chronicles.length > 0 && (
+                {state && publicChronicles.length > 0 && (
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    {state.chronicles.slice(0, 6).map((c) => {
+                    {hasEasterEggTape && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSelectedVersion((curr) => (curr === -1 ? 0 : -1))
+                        }
+                        title="Rewind past zero // Secret founding tape (-01)"
+                        className={`px-2 py-1 font-mono-tech text-[11px] font-bold uppercase border transition-all cursor-pointer ${
+                          activeChronicle?.version === -1
+                            ? "bg-[#ffb800] text-[#080a0f] border-[#ffb800]"
+                            : "bg-transparent text-[#5a6482] border-dashed border-[#2c3552] hover:border-[#ffb800] hover:text-[#ffb800]"
+                        }`}
+                      >
+                        ◀ -01
+                      </button>
+                    )}
+                    {publicChronicles.slice(0, 6).map((c) => {
                       const active = activeChronicle?.version === c.version;
                       return (
                         <button
@@ -415,7 +448,7 @@ export default function PortalClient() {
                               : "bg-[#080a0f] text-[#8f9bb8] border-[#252e46] hover:border-[#00f0ff] hover:text-[#f3f6ff]"
                           }`}
                         >
-                          v{String(c.version).padStart(2, "0")}
+                          {formatVersionTag(c.version)}
                         </button>
                       );
                     })}
@@ -475,10 +508,10 @@ export default function PortalClient() {
                 </div>
               ) : activeChronicle ? (
                 <article className="space-y-4">
+                  {activeChronicle.version === -1 && <FoundingTapeViewer />}
+
                   <div className="flex flex-wrap items-center gap-3 font-mono-tech text-[11px] text-[#8f9bb8] uppercase">
-                    <span>
-                      EDITION v{String(activeChronicle.version).padStart(2, "0")}
-                    </span>
+                    <span>EDITION {formatVersionTag(activeChronicle.version)}</span>
                     <span>•</span>
                     <span>{activeChronicle.signalCount} TOTAL SIGNALS</span>
                     <span>•</span>
@@ -568,14 +601,14 @@ export default function PortalClient() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => setOrigin("NET")}
+                        onClick={() => setOrigin("CYBERIA")}
                         className={`font-mono-tech text-xs font-bold uppercase cursor-pointer transition-colors ${
-                          origin === "NET"
+                          origin === "CYBERIA"
                             ? "bg-[#00f0ff] text-[#080a0f]"
                             : "text-[#8f9bb8] hover:text-[#f3f6ff]"
                         }`}
                       >
-                        NET
+                        CYBERIA
                       </button>
                     </div>
                   </div>
@@ -708,7 +741,7 @@ export default function PortalClient() {
 
             <div className="flex flex-wrap items-center gap-2">
               <div className="flex items-center border border-[#252e46] bg-[#0e121b]">
-                {(["ALL", "ATX", "NET"] as const).map((o) => (
+                {(["ALL", "ATX", "CYBERIA"] as const).map((o) => (
                   <button
                     key={o}
                     type="button"

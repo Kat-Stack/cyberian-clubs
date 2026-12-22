@@ -3,7 +3,6 @@ import {
   MAX_HANDLE_LENGTH,
   MAX_SIGNAL_LENGTH,
   SIGNAL_KINDS,
-  SIGNAL_ORIGINS,
 } from "./constants";
 
 const kindIds = SIGNAL_KINDS.map((k) => k.id) as [string, ...string[]];
@@ -47,7 +46,10 @@ export const createSignalSchema = z.object({
     )
     .transform((raw) => (raw.startsWith("http") ? raw : `https://${raw}`)),
   kind: z.enum(kindIds).default("stream"),
-  origin: z.enum(SIGNAL_ORIGINS).default("NET"),
+  origin: z
+    .enum(["ATX", "CYBERIA", "NET"])
+    .default("CYBERIA")
+    .transform((v) => (v === "NET" ? "CYBERIA" : v)),
   isLive: z.boolean().optional().default(false),
 });
 

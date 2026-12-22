@@ -21,7 +21,9 @@ export async function GET(req: Request) {
       .orderBy(desc(chronicles.version));
 
     const chronicleDTOs = allChronicles.map(toChronicleDTO);
-    const latestChronicle = chronicleDTOs[0] ?? null;
+    // Keep Transmission 00 (or latest >= 0) as the default main page; -1 is an Easter Egg
+    const latestChronicle =
+      chronicleDTOs.find((c) => c.version >= 0) ?? chronicleDTOs[0] ?? null;
 
     const signalRows = await db
       .select()
@@ -53,7 +55,9 @@ export async function GET(req: Request) {
       visibleSignals.map((s) => s.handle.toLowerCase())
     ).size;
     const atxCount = visibleSignals.filter((s) => s.origin === "ATX").length;
-    const netCount = visibleSignals.filter((s) => s.origin === "NET").length;
+    const cyberiaCount = visibleSignals.filter(
+      (s) => s.origin === "CYBERIA" || s.origin === "NET"
+    ).length;
 
     return NextResponse.json({
       latestChronicle,
@@ -66,7 +70,7 @@ export async function GET(req: Request) {
         threshold: getSynthesisThreshold(),
         uniqueNodes,
         atxCount,
-        netCount,
+        cyberiaCount,
         geminiModel: getGeminiModel(),
         geminiConfigured: Boolean(process.env.GEMINI_API_KEY?.trim()),
       },

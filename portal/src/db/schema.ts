@@ -6,7 +6,7 @@ export const signals = sqliteTable("signals", {
   text: text("text").notNull(),
   url: text("url").notNull(),
   kind: text("kind").notNull().default("stream"),
-  origin: text("origin").notNull().default("NET"),
+  origin: text("origin").notNull().default("CYBERIA"),
   isLive: integer("is_live").notNull().default(0),
   liveExpiresAt: integer("live_expires_at"),
   hidden: integer("hidden").notNull().default(0),

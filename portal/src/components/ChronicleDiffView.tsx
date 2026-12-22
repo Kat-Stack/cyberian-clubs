@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import { countDiffStats, diffLists, diffWords } from "@/lib/diff";
+import { formatVersionTag } from "@/lib/constants";
 
 export interface ChronicleViewModel {
   id: number;
@@ -60,8 +61,8 @@ export function ChronicleDiffView({
       {canDiff && previous && diffStats && (
         <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#080a0f] border border-[#252e46] font-mono-tech text-[11px] uppercase">
           <span className="text-[#00f0ff]">
-            DIFF: v{String(previous.version).padStart(2, "0")} → v
-            {String(current.version).padStart(2, "0")}
+            DIFF: {formatVersionTag(previous.version)} →{" "}
+            {formatVersionTag(current.version)}
           </span>
           <div className="flex items-center gap-3">
             <span className="text-[#c8ff00] font-bold">

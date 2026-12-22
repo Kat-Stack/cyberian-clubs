@@ -13,8 +13,15 @@ export const SIGNAL_KINDS = [
 
 export type SignalKind = (typeof SIGNAL_KINDS)[number]["id"];
 
-export const SIGNAL_ORIGINS = ["ATX", "NET"] as const;
+export const SIGNAL_ORIGINS = ["ATX", "CYBERIA"] as const;
 export type SignalOrigin = (typeof SIGNAL_ORIGINS)[number];
+
+export function formatVersionTag(version: number): string {
+  if (version < 0) {
+    return `v-${String(Math.abs(version)).padStart(2, "0")}`;
+  }
+  return `v${String(version).padStart(2, "0")}`;
+}
 
 export function getSynthesisThreshold(): number {
   const raw = Number(process.env.SYNTHESIS_THRESHOLD);

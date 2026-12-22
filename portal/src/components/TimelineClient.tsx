@@ -6,6 +6,8 @@ import {
   ChronicleDiffView,
   type ChronicleViewModel,
 } from "@/components/ChronicleDiffView";
+import { FoundingTapeViewer } from "@/components/FoundingTapeViewer";
+import { formatVersionTag } from "@/lib/constants";
 
 interface SignalItem {
   id: number;
@@ -153,10 +155,13 @@ export default function TimelineClient() {
   const currentChronicle = data?.chronicles[clampedIndex] ?? null;
   const compareChronicle = useMemo(() => {
     if (!data || !currentChronicle || compareMode === "off") return null;
+    if (currentChronicle.version < 0) return null;
     if (compareMode === "genesis") {
-      return clampedIndex > 0 ? data.chronicles[0] : null;
+      const zero = data.chronicles.find((c) => c.version === 0);
+      return zero && zero.version !== currentChronicle.version ? zero : null;
     }
-    return clampedIndex > 0 ? data.chronicles[clampedIndex - 1] : null;
+    const prev = clampedIndex > 0 ? data.chronicles[clampedIndex - 1] : null;
+    return prev && prev.version >= 0 ? prev : null;
   }, [data, currentChronicle, compareMode, clampedIndex]);
 
   const triggeringSignals = useMemo(() => {
@@ -207,7 +212,7 @@ export default function TimelineClient() {
 
     for (const c of data.chronicles) {
       lines.push(
-        `## v${String(c.version).padStart(2, "0")} — ${c.headline}`,
+        `## ${formatVersionTag(c.version)} — ${c.headline}`,
         `*${new Date(c.createdAt).toISOString()} · Model: ${c.model} · Total signals: ${c.signalCount}*`,
         "",
         c.narrative,
@@ -406,8 +411,8 @@ export default function TimelineClient() {
           <div className="space-y-2">
             <div className="flex items-center justify-between font-mono-tech text-[11px] uppercase text-[#8f9bb8]">
               <span className="text-[#c8ff00] font-bold">
-                TAPE HEAD: v{String(currentChronicle?.version ?? 0).padStart(2, "0")}{" "}
-                / v{String(data?.chronicles[maxIndex]?.version ?? 0).padStart(2, "0")}
+                TAPE HEAD: {formatVersionTag(currentChronicle?.version ?? 0)} /{" "}
+                {formatVersionTag(data?.chronicles[maxIndex]?.version ?? 0)}
               </span>
               <span>
                 {currentChronicle ? formatStamp(currentChronicle.createdAt) : "—"}
@@ -437,6 +442,7 @@ export default function TimelineClient() {
               <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
                 {data.chronicles.map((c, idx) => {
                   const active = idx === clampedIndex;
+                  const isSecret = c.version < 0;
                   return (
                     <button
                       key={c.version}
@@ -445,16 +451,27 @@ export default function TimelineClient() {
                         setPlaying(false);
                         setIndex(idx);
                       }}
+                      title={
+                        isSecret
+                          ? "Hidden founding tape (-01)"
+                          : `Jump to ${formatVersionTag(c.version)}`
+                      }
                       className={`px-2.5 py-1 font-mono-tech text-[11px] font-bold uppercase border shrink-0 cursor-pointer transition-colors ${
                         active
-                          ? "bg-[#c8ff00] text-[#080a0f] border-[#c8ff00]"
-                          : "bg-[#080a0f] text-[#8f9bb8] border-[#252e46] hover:border-[#00f0ff] hover:text-[#f3f6ff]"
+                          ? isSecret
+                            ? "bg-[#ffb800] text-[#080a0f] border-[#ffb800]"
+                            : "bg-[#c8ff00] text-[#080a0f] border-[#c8ff00]"
+                          : isSecret
+                            ? "bg-[#080a0f] text-[#ffb800]/75 border-dashed border-[#ffb800]/50 hover:border-[#ffb800] hover:text-[#ffb800]"
+                            : "bg-[#080a0f] text-[#8f9bb8] border-[#252e46] hover:border-[#00f0ff] hover:text-[#f3f6ff]"
                       }`}
                     >
-                      v{String(c.version).padStart(2, "0")}
-                      <span className="ml-1 opacity-70 text-[10px]">
-                        ({c.signalCount})
-                      </span>
+                      {isSecret ? "★ -01" : formatVersionTag(c.version)}
+                      {!isSecret && (
+                        <span className="ml-1 opacity-70 text-[10px]">
+                          ({c.signalCount})
+                        </span>
+                      )}
                     </button>
                   );
                 })}
@@ -474,16 +491,20 @@ export default function TimelineClient() {
             <div className="lg:col-span-8 club-box-cyan scanlines p-5 sm:p-7 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#252e46] font-mono-tech text-[11px] uppercase text-[#8f9bb8]">
                 <span className="text-[#00f0ff] font-bold">
-                  EDITION v{String(currentChronicle.version).padStart(2, "0")} //{" "}
-                  {currentChronicle.version === 0
-                    ? "GENESIS BROADCAST"
-                    : `MUTATED BY ${currentChronicle.newSignalCount} NEW SIGNALS`}
+                  EDITION {formatVersionTag(currentChronicle.version)} //{" "}
+                  {currentChronicle.version < 0
+                    ? "EASTER EGG: FOUNDING BRAINSTORM"
+                    : currentChronicle.version === 0
+                      ? "GENESIS BROADCAST"
+                      : `MUTATED BY ${currentChronicle.newSignalCount} NEW SIGNALS`}
                 </span>
                 <span>
                   {currentChronicle.signalCount} CUMULATIVE SIGNALS ·{" "}
                   {currentChronicle.model}
                 </span>
               </div>
+
+              {currentChronicle.version === -1 && <FoundingTapeViewer />}
 
               <ChronicleDiffView
                 current={currentChronicle}
@@ -500,19 +521,23 @@ export default function TimelineClient() {
                     CAUSAL INPUTS
                   </span>
                   <h3 className="font-display font-bold text-lg uppercase text-[#f3f6ff]">
-                    {currentChronicle.version === 0
-                      ? "GENESIS SEED (0 SIGNALS)"
-                      : `SIGNALS THAT TRIGGERED v${String(
-                          currentChronicle.version
-                        ).padStart(2, "0")} (${triggeringSignals.length})`}
+                    {currentChronicle.version < 0
+                      ? "BEFORE SIGNAL ZERO"
+                      : currentChronicle.version === 0
+                        ? "GENESIS SEED (0 SIGNALS)"
+                        : `SIGNALS THAT TRIGGERED ${formatVersionTag(
+                            currentChronicle.version
+                          )} (${triggeringSignals.length})`}
                   </h3>
                 </div>
 
                 {triggeringSignals.length === 0 ? (
                   <p className="font-mono-tech text-xs text-[#8f9bb8] leading-relaxed">
-                    {currentChronicle.version === 0
-                      ? "Edition v00 is the initial open frequency before the first human transmissions arrived."
-                      : "No individual signal records attached to this edition."}
+                    {currentChronicle.version < 0
+                      ? "Hidden pre-transmission recorded on the Winter Solstice when Kat & Vesper first sketched Cyberian Clubs and this portal."
+                      : currentChronicle.version === 0
+                        ? "Edition v00 is the initial open frequency before the first human transmissions arrived."
+                        : "No individual signal records attached to this edition."}
                   </p>
                 ) : (
                   <ul className="space-y-2.5">
@@ -622,8 +647,16 @@ export default function TimelineClient() {
                     }`}
                   >
                     <div className="flex items-start sm:items-center gap-3 min-w-0">
-                      <span className="px-2 py-0.5 bg-[#c8ff00] text-[#080a0f] font-mono-tech text-[11px] font-bold uppercase shrink-0">
-                        MUTATION v{String(ev.version ?? 0).padStart(2, "0")}
+                      <span
+                        className={`px-2 py-0.5 font-mono-tech text-[11px] font-bold uppercase shrink-0 ${
+                          (ev.version ?? 0) < 0
+                            ? "bg-[#ffb800] text-[#080a0f]"
+                            : "bg-[#c8ff00] text-[#080a0f]"
+                        }`}
+                      >
+                        {(ev.version ?? 0) < 0
+                          ? "★ FOUNDING -01"
+                          : `MUTATION ${formatVersionTag(ev.version ?? 0)}`}
                       </span>
                       <div className="min-w-0">
                         <div className="font-display font-bold text-sm uppercase text-[#f3f6ff] truncate">
@@ -631,9 +664,11 @@ export default function TimelineClient() {
                         </div>
                         <div className="font-mono-tech text-[10px] text-[#8f9bb8] uppercase">
                           {formatStamp(ev.timestamp)} · ENGINE: {ev.model} ·{" "}
-                          {ev.version === 0
-                            ? "INITIAL SEED"
-                            : `+${ev.newSignalCount} SIGNALS WOVEN`}
+                          {(ev.version ?? 0) < 0
+                            ? "SECRET PRE-TRANSMISSION TAPE"
+                            : ev.version === 0
+                              ? "INITIAL SEED"
+                              : `+${ev.newSignalCount} SIGNALS WOVEN`}
                         </div>
                       </div>
                     </div>
