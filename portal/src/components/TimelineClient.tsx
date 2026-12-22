@@ -534,7 +534,7 @@ export default function TimelineClient() {
                 {triggeringSignals.length === 0 ? (
                   <p className="font-mono-tech text-xs text-[#8f9bb8] leading-relaxed">
                     {currentChronicle.version < 0
-                      ? "Hidden pre-transmission recorded on the Winter Solstice when Kat & Vesper first sketched Cyberian Clubs and this portal."
+                      ? "Hidden pre-transmission recorded on the Winter Solstice when Vesper & Vera first sketched Cyberian Clubs and this portal."
                       : currentChronicle.version === 0
                         ? "Edition v00 is the initial open frequency before the first human transmissions arrived."
                         : "No individual signal records attached to this edition."}

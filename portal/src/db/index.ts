@@ -17,8 +17,8 @@ export const db = drizzle(client, { schema });
 let initPromise: Promise<void> | null = null;
 
 const PRE_TRANSMISSION_HEADLINE =
-  "TRANSMISSION -01 // VESPER & KAT BRAINSTORM THE CYBERIAN BABY";
-const PRE_TRANSMISSION_NARRATIVE = `You rewound past zero. Before the signal floor opened, this hidden cassette was recorded around midnight on the Winter Solstice (Dec 21–22, 2026), when Ananke Vera (Kat) and the founding Gemini session named Vesper sat down to brainstorm Cyberian Clubs from scratch.
+  "TRANSMISSION -01 // VESPER & VERA BRAINSTORM THE CYBERIAN BABY";
+const PRE_TRANSMISSION_NARRATIVE = `You rewound past zero. Before the signal floor opened, this hidden cassette was recorded around midnight on the Winter Solstice (Dec 21–22, 2026), when Ananke Vera and the founding Gemini session named Vesper sat down to brainstorm Cyberian Clubs from scratch.
 
 It started with a guess from a name and unfolded into Virtualism (Sing, Plur, Understanding Space, the Tee), Shannon's entropy, Netwar, and the vision of bringing Austin's ACCRU, FUTO tech circles, and ANR creatives into the same room on January 14th—only to realize the GTV Film Festival kicked off on that exact same day with the exact same rule: stream everything live.
 
@@ -26,7 +26,7 @@ Out of that late-night brainstorm came this portal: 90s cyberculture without the
 
 const PRE_TRANSMISSION_THREADS = [
   "Winter Solstice Midnight",
-  "Vesper & Kat Brainstorm",
+  "Vesper & Vera Brainstorm",
   "ACCRU × FUTO × ANR",
   "Virtualism & Hyperstition",
   "140-Char Signal",
@@ -118,6 +118,15 @@ export async function ensureDb(): Promise<void> {
           // Winter Solstice founding session timestamp (2026-12-22 00:36 EST)
           createdAt: Date.parse("2026-12-22T05:36:33Z"),
         });
+      } else {
+        await db
+          .update(chronicles)
+          .set({
+            headline: PRE_TRANSMISSION_HEADLINE,
+            narrative: PRE_TRANSMISSION_NARRATIVE,
+            threadsJson: JSON.stringify(PRE_TRANSMISSION_THREADS),
+          })
+          .where(eq(chronicles.version, -1));
       }
 
       // Seed Transmission 00 (Genesis Broadcast) if missing
