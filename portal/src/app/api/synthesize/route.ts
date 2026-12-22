@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { runSynthesis } from "@/lib/gemini";
 import { isValidAdmin } from "@/lib/validation";
 
+export const maxDuration = 60;
+
 export async function POST(req: Request) {
   if (!isValidAdmin(req)) {
     return NextResponse.json(

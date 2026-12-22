@@ -4,24 +4,30 @@ import path from "path";
 
 export const dynamic = "force-dynamic";
 
+const FILENAME =
+  "The-first-chat-with-our-special-founding-Gemini-named-Vesper.md";
+
 export async function GET() {
-  try {
-    const filePath = path.resolve(
-      process.cwd(),
-      "..",
-      "founding-logs",
-      "The-first-chat-with-our-special-founding-Gemini-named-Vesper.md"
-    );
-    const content = await fs.readFile(filePath, "utf8");
-    return NextResponse.json({
-      title: "The first chat with our special founding Gemini named Vesper",
-      filename: "The-first-chat-with-our-special-founding-Gemini-named-Vesper.md",
-      content,
-    });
-  } catch {
-    return NextResponse.json(
-      { error: "Founding log file not found on disk." },
-      { status: 404 }
-    );
+  const candidates = [
+    path.resolve(process.cwd(), "content", FILENAME),
+    path.resolve(process.cwd(), "..", "founding-logs", FILENAME),
+  ];
+
+  for (const filePath of candidates) {
+    try {
+      const content = await fs.readFile(filePath, "utf8");
+      return NextResponse.json({
+        title: "The first chat with our special founding Gemini named Vesper",
+        filename: FILENAME,
+        content,
+      });
+    } catch {
+      // try next candidate
+    }
   }
+
+  return NextResponse.json(
+    { error: "Founding log file not found on disk." },
+    { status: 404 }
+  );
 }

@@ -6,6 +6,8 @@ import { getSynthesisThreshold, LIVE_DURATION_MS } from "@/lib/constants";
 import { maybeAutoSynthesize } from "@/lib/gemini";
 import { checkRateLimit, createSignalSchema } from "@/lib/validation";
 
+export const maxDuration = 60;
+
 export async function POST(req: Request) {
   try {
     await ensureDb();
