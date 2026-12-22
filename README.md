@@ -10,7 +10,8 @@ This repository is the open-source, no-IP template built for the founding **ACCR
   - Open to anyone (no accounts, no IP).
   - **140-character** classic-Twitter-length transmissions + links to livestreams, clips, audio, visuals, and lore.
   - **ON AIR Strip** showing live streams currently broadcasting.
-  - **Living Chronicle:** Every *N* signals (default `5`), **Gemini** automatically rewrites the evolving narrative of Cyberia from what participants actually uploaded—complete with full version history (`v00`, `v01`, `v02`...), emerging Understanding Space motifs, and Open Quests for the documentary.
+  - **Living Chronicle:** Every *N* signals (default `5`), **Gemini** automatically rewrites the evolving narrative of Cyberia from what participants actually uploaded—complete with full version history (`v00`, `v01`, `v02`...), inline diffs, emerging Understanding Space motifs, and Open Quests for the documentary.
+  - **`/timeline`** — Public **Scrubbable Birth Timeline & Modification Ledger**: VCR-style scrubber & autoplay deck, word-level diffs (`v(N-1) → vN` or `v00 → vN`), causal signals that triggered each mutation, full public event audit log, and one-click CC0 `.md`/`.json` export.
   - **`/join`** — High-contrast **Party Projector / QR Mode** for live events.
   - **`/admin`** — Passphrase-protected Control Deck for manual stage demos ("Synthesize Now") and spam moderation.
 - **`kit/`** — Club launch docs & playbooks (starting with `gtv-fest-brief.md`).

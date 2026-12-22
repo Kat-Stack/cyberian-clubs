@@ -9,6 +9,7 @@ import {
   type SignalKind,
   type SignalOrigin,
 } from "@/lib/constants";
+import { ChronicleDiffView } from "@/components/ChronicleDiffView";
 
 interface Chronicle {
   id: number;
@@ -81,6 +82,7 @@ export default function PortalClient() {
   const [state, setState] = useState<PortalState | null>(null);
   const [loading, setLoading] = useState(true);
   const [selectedVersion, setSelectedVersion] = useState<number | null>(null);
+  const [showInlineDiff, setShowInlineDiff] = useState(false);
 
   // Composer state
   const [handle, setHandle] = useState("");
@@ -135,6 +137,16 @@ export default function PortalClient() {
       state.chronicles[0]
     );
   }, [state, selectedVersion]);
+
+  const previousChronicle = useMemo(() => {
+    if (!state || !activeChronicle) return null;
+    const idx = state.chronicles.findIndex(
+      (c) => c.version === activeChronicle.version
+    );
+    // state.chronicles is sorted DESC, so previous edition is idx + 1
+    if (idx < 0 || idx + 1 >= state.chronicles.length) return null;
+    return state.chronicles[idx + 1];
+  }, [state, activeChronicle]);
 
   const filteredSignals = useMemo(() => {
     if (!state) return [];
@@ -285,6 +297,12 @@ export default function PortalClient() {
             )}
 
             <Link
+              href="/timeline"
+              className="px-3 py-1.5 font-mono-tech text-xs font-bold uppercase tracking-wider bg-[#c8ff00]/10 text-[#c8ff00] border border-[#c8ff00] hover:bg-[#c8ff00] hover:text-[#080a0f] transition-colors"
+            >
+              TIMELINE
+            </Link>
+            <Link
               href="/join"
               className="px-3 py-1.5 font-mono-tech text-xs font-bold uppercase tracking-wider bg-[#00f0ff]/10 text-[#00f0ff] border border-[#00f0ff] hover:bg-[#00f0ff] hover:text-[#080a0f] transition-colors"
             >
@@ -384,7 +402,7 @@ export default function PortalClient() {
 
                 {state && state.chronicles.length > 0 && (
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    {state.chronicles.slice(0, 8).map((c) => {
+                    {state.chronicles.slice(0, 6).map((c) => {
                       const active = activeChronicle?.version === c.version;
                       return (
                         <button
@@ -401,6 +419,25 @@ export default function PortalClient() {
                         </button>
                       );
                     })}
+                    {previousChronicle && (
+                      <button
+                        type="button"
+                        onClick={() => setShowInlineDiff((d) => !d)}
+                        className={`px-2 py-1 font-mono-tech text-[11px] font-bold uppercase border transition-colors cursor-pointer ${
+                          showInlineDiff
+                            ? "bg-[#ff2a6d] text-[#080a0f] border-[#ff2a6d]"
+                            : "bg-[#080a0f] text-[#ff2a6d] border-[#ff2a6d]/60 hover:bg-[#ff2a6d]/15"
+                        }`}
+                      >
+                        {showInlineDiff ? "HIDE DIFF" : "DIFF"}
+                      </button>
+                    )}
+                    <Link
+                      href="/timeline"
+                      className="px-2 py-1 font-mono-tech text-[11px] font-bold uppercase border border-[#00f0ff] text-[#00f0ff] hover:bg-[#00f0ff] hover:text-[#080a0f] transition-colors"
+                    >
+                      SCRUB ↗
+                    </Link>
                   </div>
                 )}
               </div>
@@ -437,79 +474,26 @@ export default function PortalClient() {
                   TUNING INTO CYBERIA FREQUENCY...
                 </div>
               ) : activeChronicle ? (
-                <article className="space-y-5">
-                  <div>
-                    <h1 className="font-display font-bold text-2xl sm:text-3xl tracking-wide uppercase text-[#f3f6ff] leading-tight">
-                      {activeChronicle.headline}
-                    </h1>
-                    <div className="mt-2 flex flex-wrap items-center gap-3 font-mono-tech text-[11px] text-[#8f9bb8] uppercase">
-                      <span>
-                        EDITION v{String(activeChronicle.version).padStart(2, "0")}
-                      </span>
-                      <span>•</span>
-                      <span>{activeChronicle.signalCount} TOTAL SIGNALS</span>
-                      <span>•</span>
-                      <span>{formatTimeAgo(activeChronicle.createdAt)}</span>
-                      <span>•</span>
-                      <span className="text-[#00f0ff]">
-                        {activeChronicle.model}
-                      </span>
-                    </div>
+                <article className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-3 font-mono-tech text-[11px] text-[#8f9bb8] uppercase">
+                    <span>
+                      EDITION v{String(activeChronicle.version).padStart(2, "0")}
+                    </span>
+                    <span>•</span>
+                    <span>{activeChronicle.signalCount} TOTAL SIGNALS</span>
+                    <span>•</span>
+                    <span>{formatTimeAgo(activeChronicle.createdAt)}</span>
+                    <span>•</span>
+                    <span className="text-[#00f0ff]">
+                      {activeChronicle.model}
+                    </span>
                   </div>
 
-                  <div className="space-y-4 text-[15px] sm:text-base leading-relaxed text-[#dde4f8]">
-                    {activeChronicle.narrative
-                      .split(/\n\s*\n/)
-                      .map((para, i) => (
-                        <p key={i}>{para.trim()}</p>
-                      ))}
-                  </div>
-
-                  {/* Emerging Threads */}
-                  {activeChronicle.threads.length > 0 && (
-                    <div className="pt-4 border-t border-[#252e46]">
-                      <h2 className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#00f0ff] mb-2.5">
-                        ACTIVE MOTIFS IN UNDERSTANDING SPACE
-                      </h2>
-                      <div className="flex flex-wrap gap-2">
-                        {activeChronicle.threads.map((thread, idx) => (
-                          <span
-                            key={idx}
-                            className="px-2.5 py-1 bg-[#00f0ff]/10 border border-[#00f0ff]/40 font-mono-tech text-xs text-[#00f0ff]"
-                          >
-                            #{thread}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Open Quests for the Documentary */}
-                  {activeChronicle.quests.length > 0 && (
-                    <div className="pt-4 border-t border-[#252e46]">
-                      <div className="flex items-center justify-between gap-2 mb-3">
-                        <h2 className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#ffb800]">
-                          OPEN QUESTS // WHAT THE PLUR NEEDS NEXT FOR THE FILM
-                        </h2>
-                        <span className="font-mono-tech text-[10px] text-[#8f9bb8] uppercase">
-                          JAN 14–28
-                        </span>
-                      </div>
-                      <ul className="space-y-2">
-                        {activeChronicle.quests.map((quest, idx) => (
-                          <li
-                            key={idx}
-                            className="bg-[#080a0f] border-l-3 border-[#ffb800] border-y border-r border-y-[#252e46] border-r-[#252e46] px-3.5 py-2.5 text-sm text-[#f3f6ff] flex gap-3"
-                          >
-                            <span className="font-mono-tech text-xs font-bold text-[#ffb800] shrink-0">
-                              Q{String(idx + 1).padStart(2, "0")}
-                            </span>
-                            <span>{quest}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
+                  <ChronicleDiffView
+                    current={activeChronicle}
+                    previous={previousChronicle}
+                    showDiff={showInlineDiff}
+                  />
                 </article>
               ) : null}
             </div>
