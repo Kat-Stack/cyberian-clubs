@@ -1,0 +1,29 @@
+export const MAX_SIGNAL_LENGTH = 140;
+export const MAX_HANDLE_LENGTH = 28;
+export const DEFAULT_SYNTHESIS_THRESHOLD = 5;
+export const LIVE_DURATION_MS = 4 * 60 * 60 * 1000; // 4 hours auto-expiry for ON AIR status
+
+export const SIGNAL_KINDS = [
+  { id: "stream", label: "STREAM", desc: "Livestream or VOD" },
+  { id: "clip", label: "CLIP", desc: "Footage / B-roll / edit" },
+  { id: "audio", label: "AUDIO", desc: "Music / synth / voice" },
+  { id: "visual", label: "VISUAL", desc: "Art / poster / glitch" },
+  { id: "lore", label: "LORE", desc: "Theory / manifesto / zine" },
+] as const;
+
+export type SignalKind = (typeof SIGNAL_KINDS)[number]["id"];
+
+export const SIGNAL_ORIGINS = ["ATX", "NET"] as const;
+export type SignalOrigin = (typeof SIGNAL_ORIGINS)[number];
+
+export function getSynthesisThreshold(): number {
+  const raw = Number(process.env.SYNTHESIS_THRESHOLD);
+  if (Number.isFinite(raw) && raw >= 1 && raw <= 50) {
+    return Math.floor(raw);
+  }
+  return DEFAULT_SYNTHESIS_THRESHOLD;
+}
+
+export function getGeminiModel(): string {
+  return process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
+}
