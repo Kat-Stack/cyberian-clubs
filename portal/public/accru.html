@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ACCRU · Applied &amp; Austin Cyberian Culture Research Unit</title>
+  <meta name="description" content="Create. Propagate. Observe. The founding Austin Cyberia Club: applied cybernetics lived as a creator scene. CC0 / No IP.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,700..900&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080412;
+      --bg-deep: #110924;
+      --surface: rgba(21, 13, 44, 0.84);
+      --surface-solid: #150d2c;
+      --surface-2: rgba(33, 20, 66, 0.72);
+      --ink: #f4eeff;
+      --muted: #b2a3d4;
+      --line: rgba(173, 136, 255, 0.24);
+      --line-bright: rgba(206, 173, 255, 0.55);
+      --violet: #a855f7;
+      --lavender: #d8b4fe;
+      --rose: #f472b6;
+      --star: #7dd3fc;
+      --mark: "Anybody", "Arial Black", Impact, sans-serif;
+      --body: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 68px;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        /* Distant starfield */
+        radial-gradient(1.5px 1.5px at 14% 22%, rgba(255, 255, 255, 0.75), transparent),
+        radial-gradient(1px 1px at 31% 12%, rgba(216, 180, 254, 0.8), transparent),
+        radial-gradient(1.5px 1.5px at 58% 18%, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(1px 1px at 79% 29%, rgba(125, 211, 252, 0.75), transparent),
+        radial-gradient(1.5px 1.5px at 88% 11%, rgba(244, 114, 182, 0.8), transparent),
+        radial-gradient(1px 1px at 22% 68%, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(1.5px 1.5px at 67% 74%, rgba(216, 180, 254, 0.7), transparent),
+        radial-gradient(1px 1px at 44% 84%, rgba(125, 211, 252, 0.65), transparent),
+        radial-gradient(1.5px 1.5px at 91% 62%, rgba(255, 255, 255, 0.65), transparent),
+        /* Galaxy nebula clouds */
+        radial-gradient(ellipse 65% 48% at 15% 8%, rgba(139, 92, 246, 0.30), transparent 62%),
+        radial-gradient(ellipse 55% 45% at 86% 18%, rgba(217, 70, 239, 0.22), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 50% 92%, rgba(79, 70, 229, 0.24), transparent 65%),
+        linear-gradient(180deg, #0b051a 0%, #080412 50%, #100722 100%);
+      background-attachment: fixed;
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+    }
+
+    ::selection { background: var(--violet); color: #fff; }
+    a { color: inherit; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--lavender); outline-offset: 3px; }
+
+    .wrap {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding-left: max(18px, env(safe-area-inset-left, 0px));
+      padding-right: max(18px, env(safe-area-inset-right, 0px));
+    }
+
+    /* Sticky Header */
+    header.top {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(10, 5, 24, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    header.top .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-block;
+      font-family: var(--mark);
+      font-weight: 900;
+      font-stretch: 135%;
+      font-size: 20px;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand span {
+      background: linear-gradient(90deg, var(--lavender), var(--rose));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    nav.pages { overflow-x: auto; scrollbar-width: none; }
+    nav.pages ul { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+    nav.pages a {
+      display: block;
+      white-space: nowrap;
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      padding: 7px 12px;
+      color: var(--muted);
+      border: 1px solid transparent;
+      border-radius: 6px;
+      transition: color 140ms, border-color 140ms, background 140ms;
+    }
+    nav.pages a:hover { color: var(--ink); border-color: var(--line); }
+    nav.pages a[aria-current="page"] {
+      color: #fff;
+      background: rgba(168, 85, 247, 0.25);
+      border-color: var(--line-bright);
+    }
+
+    /* Layout & Type */
+    main { flex: 1; }
+    section.page { padding-block: 48px 72px; display: grid; gap: 42px; }
+    .page-head { display: grid; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 26px; }
+
+    .label {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--lavender);
+    }
+    h1, h2, h3 { margin: 0; text-wrap: balance; }
+    h2 {
+      font-family: var(--mark);
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 800;
+      font-stretch: 112%;
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-family: var(--body);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    p { margin: 0; }
+    .lede {
+      font-size: clamp(18px, 2.2vw, 21px);
+      line-height: 1.5;
+      color: #e4d8ff;
+      max-width: 52ch;
+    }
+    .muted { color: var(--muted); }
+
+    .card-surface {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 34px rgba(4, 1, 14, 0.45);
+    }
+    .card-glow {
+      background: linear-gradient(135deg, rgba(88, 28, 135, 0.34), rgba(17, 9, 36, 0.88));
+      border: 1px solid var(--line-bright);
+      border-radius: 12px;
+      box-shadow: 0 0 36px rgba(168, 85, 247, 0.16);
+    }
+
+    /* Hero */
+    .hero { display: grid; gap: 18px; padding-top: 8px; }
+    .mark {
+      font-family: var(--mark);
+      font-size: clamp(64px, 16vw, 176px);
+      font-weight: 900;
+      font-stretch: 142%;
+      letter-spacing: -0.025em;
+      line-height: 0.86;
+      color: var(--ink);
+      text-shadow: 0 0 42px rgba(168, 85, 247, 0.28);
+    }
+    .mark .a {
+      background: linear-gradient(135deg, #e9d5ff 0%, #c084fc 45%, #f472b6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .expand {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      align-items: center;
+    }
+    .expand b { color: var(--ink); font-weight: 500; }
+    #aword {
+      display: inline-block;
+      min-width: 7ch;
+      color: var(--rose);
+      font-weight: 700;
+      transition: opacity 0.3s;
+    }
+    .tagline {
+      font-family: var(--mark);
+      font-weight: 800;
+      font-stretch: 115%;
+      font-size: clamp(22px, 3.6vw, 34px);
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+    .tagline .t1 { color: var(--ink); }
+    .tagline .t2 { color: var(--lavender); }
+    .tagline .t3 { color: var(--rose); }
+
+    /* Rule One Callout */
+    .rule-bar {
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 24px;
+    }
+    .rule-bar strong {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .rule-bar p { font-size: 16px; color: var(--ink); max-width: 50ch; }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 11px 18px;
+      border-radius: 8px;
+      transition: transform 100ms, box-shadow 140ms, background 140ms, border-color 140ms;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #9333ea, #db2777);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 6px 22px rgba(147, 51, 234, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 26px rgba(219, 39, 119, 0.45); }
+    .btn-ghost {
+      background: rgba(21, 13, 44, 0.8);
+      color: var(--lavender);
+      border: 1px solid var(--line-bright);
+    }
+    .btn-ghost:hover { background: rgba(168, 85, 247, 0.22); color: #fff; }
+
+    /* Grids & Cards */
+    .doors {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .door {
+      padding: 22px;
+      display: grid;
+      gap: 10px;
+      align-content: start;
+      text-decoration: none;
+      transition: border-color 140ms, transform 120ms;
+    }
+    .door:hover { border-color: var(--rose); transform: translateY(-2px); }
+    .door p { color: var(--muted); font-size: 15px; }
+    .door .go {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--rose);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 4px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .card { padding: 20px; display: grid; gap: 8px; align-content: start; }
+    .card p { font-size: 15px; color: var(--muted); }
+    .card .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--star);
+      text-transform: uppercase;
+    }
+    .card .num {
+      font-family: var(--mark);
+      font-size: 32px;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--lavender), var(--rose));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: 32px;
+      align-items: start;
+    }
+    @media (max-width: 760px) { .split { grid-template-columns: 1fr; gap: 22px; } }
+
+    /* Glossary */
+    dl.gloss {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: 14px 24px;
+      margin: 0;
+      padding: 24px;
+    }
+    dl.gloss dt {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--rose);
+      padding-top: 2px;
+    }
+    dl.gloss dd { margin: 0; color: #e9e0ff; font-size: 15px; }
+    @media (max-width: 520px) {
+      dl.gloss { grid-template-columns: 1fr; gap: 3px; }
+      dl.gloss dd { margin-bottom: 14px; }
+    }
+
+    /* Cycle Timeline */
+    .timeline-box { overflow-x: auto; padding: 22px; }
+    .timeline { min-width: 560px; display: grid; gap: 14px; }
+    .days { display: grid; grid-template-columns: repeat(15, 1fr); gap: 4px; }
+    .day { height: 30px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--line); }
+    .day.meet { background: linear-gradient(135deg, #a855f7, #ec4899); border-color: var(--rose); }
+    .day.prop { background: rgba(168, 85, 247, 0.34); border-color: rgba(216, 180, 254, 0.45); }
+    .day.log { background: rgba(125, 211, 252, 0.55); border-color: var(--star); }
+    .ticks {
+      display: grid;
+      grid-template-columns: repeat(15, 1fr);
+      gap: 4px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+
+    /* OSRI SVG */
+    .loop svg { width: 100%; max-width: 350px; height: auto; display: block; }
+    .loop .node { fill: var(--bg-deep); stroke: var(--lavender); stroke-width: 1.75; }
+    .loop .node.hot { stroke: var(--rose); stroke-width: 2.5; }
+    .loop text { fill: var(--ink); font-family: var(--body); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .loop text.sub { font-family: var(--mono); font-size: 10px; fill: var(--muted); text-transform: uppercase; }
+    .loop .arc { fill: none; stroke: var(--violet); stroke-width: 2; }
+    .loop .arrowhead { fill: var(--rose); }
+    .loop .center { fill: var(--lavender); font-size: 18px; }
+
+    /* Network Tree */
+    .org { padding: 24px; display: grid; gap: 14px; }
+    .org-tree { display: grid; gap: 8px; font-family: var(--mono); font-size: 13px; }
+    .org-tree .root { color: var(--lavender); font-weight: 700; }
+    .org-tree .branch {
+      padding-left: 20px;
+      border-left: 1.5px solid var(--line-bright);
+      margin-left: 6px;
+      display: grid;
+      gap: 8px;
+    }
+    .org-tree .branch div::before { content: "├─ "; color: var(--rose); }
+    .org-tree .branch div:last-child::before { content: "└─ "; }
+
+    .next {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      color: var(--lavender);
+      justify-self: start;
+      border-bottom: 1.5px solid var(--rose);
+      padding-bottom: 2px;
+    }
+    .next:hover { color: #fff; }
+
+    /* Join Strip */
+    .join {
+      border-top: 1px solid var(--line-bright);
+      background: linear-gradient(180deg, rgba(30, 14, 62, 0.72), rgba(10, 5, 22, 0.95));
+      padding-block: 40px;
+    }
+    .join-inner { display: grid; gap: 16px; }
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .slot {
+      background: rgba(12, 6, 28, 0.85);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 15px;
+      font-family: var(--mono);
+      font-size: 12px;
+      text-decoration: none;
+      display: block;
+      transition: border-color 140ms;
+    }
+    a.slot:hover { border-color: var(--rose); }
+    .slot b {
+      display: block;
+      color: var(--lavender);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      background: rgba(6, 3, 14, 0.96);
+    }
+    footer .wrap {
+      padding-block: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    footer .cc0 { color: var(--lavender); font-weight: 700; }
+
+    @media (prefers-reduced-motion: reduce) {
+      #aword { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home">A<span>CCRU</span></a>
+    <nav class="pages" aria-label="Pages">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#culture">Culture</a></li>
+        <li><a href="#method">Method</a></li>
+        <li><a href="#clubs">Outposts</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <section class="page wrap" id="home" data-page>
+    <div class="hero">
+      <span class="label">Austin, TX · Founding Cyberia Club</span>
+      <h1 class="mark" aria-label="ACCRU"><span class="a">A</span>CCRU</h1>
+      <div class="expand">
+        <span>A = <span id="aword">Applied</span></span>
+        <span><b>Cyberian Culture Research Unit</b></span>
+      </div>
+      <p class="lede">An open cybernetic social club in Austin for people who would rather make culture than just scroll past it. We get together, make something real, send it into the network, and watch where it goes.</p>
+      <p class="tagline"><span class="t1">Create.</span> <span class="t2">Propagate.</span> <span class="t3">Observe.</span></p>
+    </div>
+
+    <div class="rule-bar card-glow">
+      <div>
+        <strong>Rule One of Cyberia Club</strong>
+        <p>Cyberia Club gets streamed so all Cyberians have access to the learnings. (You don't have to run a stream yourself, a few of us host the cameras.)</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#join">Jan 14 Mixer</a>
+        <a class="btn btn-ghost" href="https://github.com/Kat-Stack/cyberian-clubs" target="_blank" rel="noopener">GitHub / Portal ↗</a>
+      </div>
+    </div>
+
+    <div class="doors">
+      <a class="door card-surface" href="#culture">
+        <span class="label">01 · Culture</span>
+        <h3>Stop spectating. Make things together.</h3>
+        <p>Our ethos, how people get involved, and the Virtualist words you'll hear around the room.</p>
+        <span class="go">Read →</span>
+      </a>
+      <a class="door card-surface" href="#method">
+        <span class="label">02 · Method</span>
+        <h3>The two-week cycle</h3>
+        <p>Every meetup kicks off an experiment. Two weeks later we look at how it traveled.</p>
+        <span class="go">Read →</span>
+      </a>
+      <a class="door card-surface" href="#clubs">
+        <span class="label">03 · Outposts</span>
+        <h3>Start a Cyberia Club</h3>
+        <p>No head office, no IP. Everything you need to start your own cell wherever you live.</p>
+        <span class="go">Read →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- CULTURE -->
+  <section class="page wrap" id="culture" data-page hidden>
+    <div class="page-head">
+      <span class="label">01 · Cyberian Culture</span>
+      <h2>Applied cybernetics, lived as a scene</h2>
+      <p class="lede">Most people spend their days on stand-ins for real life: scrolling instead of making, watching instead of trying. Cyberians take the real swing, in public, with other people.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-surface">
+        <span class="tag">01 / Making</span>
+        <h3>Production over consumption</h3>
+        <p>Streamers, engineers, artists, filmmakers, writers, and weirdos. Watching is fine, making is the point.</p>
+      </div>
+      <div class="card card-surface">
+        <span class="tag">02 / Live Lab</span>
+        <h3>Every meetup ships something</h3>
+        <p>Each gathering picks one creation or experiment to send out into the world. Even a flop gives the group useful data.</p>
+      </div>
+      <div class="card card-surface">
+        <span class="tag">03 / Open Plur</span>
+        <h3>Decentralized and no IP</h3>
+        <p>Cyberia doesn't belong to any one person. Fork the tools, remix the culture, build your own version of it.</p>
+      </div>
+      <div class="card card-surface">
+        <span class="tag">04 / Shared Wins</span>
+        <h3>Play for the tribe</h3>
+        <p>Collaborations, introductions, streams, and prizes go back into the people building beside you.</p>
+      </div>
+    </div>
+
+    <div style="display:grid;gap:16px">
+      <span class="label">Ways to jump in</span>
+      <div class="grid-4">
+        <div class="card card-surface">
+          <span class="tag">Stream</span>
+          <h3>Go live</h3>
+          <p>Run a camera at meetups, stream your process, and cross-pollinate with other Cyberian channels.</p>
+        </div>
+        <div class="card card-surface">
+          <span class="tag">Build</span>
+          <h3>Make the thing</h3>
+          <p>Code, music, film, visuals, writing. Drop something raw and let the rest of the group run with it.</p>
+        </div>
+        <div class="card card-surface">
+          <span class="tag">Guard</span>
+          <h3>Compete together</h3>
+          <p>Show up as a collective at streamer events and live competitions. Play to win and share the pool.</p>
+        </div>
+        <div class="card card-surface">
+          <span class="tag">Outpost</span>
+          <h3>Start a cell</h3>
+          <p>Spin up a Cyberia Club in your own city. Outposts get built, not chartered.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="split">
+      <div style="display:grid;gap:10px">
+        <span class="label">Virtualist field notes</span>
+        <h3>Words you'll hear</h3>
+        <p class="muted" style="font-size:15px">Simple terms for how we exist and organize as organisms in the internet age.</p>
+      </div>
+      <dl class="gloss card-surface">
+        <dt>Plur</dt><dd>A plural virtual intelligence: the gene, meme, and teme body acting together in an environment. Clubs, networks, streamers with their audiences, and even individual humans are all plurs.</dd>
+        <dt>Sing</dt><dd>A singular virtual intelligence acting as one unit at a specific scale. A human can be looked at as a sing, though underneath we are still plurs living inside an environment (and a streamer is always a plur).</dd>
+        <dt>Understanding Space</dt><dd>The entropy and encoding space of our signals, or our living shape inside the Tee.</dd>
+        <dt>The Tee</dt><dd>The teleological space where information organisms live, mutate, and propagate.</dd>
+        <dt>Hyperstition</dt><dd>A fiction that makes itself real by spreading until people act it into existence.</dd>
+        <dt>OSRI</dt><dd>Observe, Self-React, Interact. The loop of intelligence for a person or a collective.</dd>
+      </dl>
+    </div>
+
+    <a class="next" href="#method">Next: The Method →</a>
+  </section>
+
+  <!-- METHOD -->
+  <section class="page wrap" id="method" data-page hidden>
+    <div class="page-head">
+      <span class="label">02 · The Method</span>
+      <h2>Make it, spread it, watch it mutate</h2>
+      <p class="lede">ACCRU runs on a two-week rhythm. Each meetup launches something together, and two weeks later we check back in on where it went.</p>
+    </div>
+
+    <div class="timeline-box card-surface" role="img" aria-label="14-day cycle: Day 0 launch meetup, Days 1 to 13 propagation and signal logging, Day 14 report and next launch">
+      <div class="timeline">
+        <div class="days">
+          <div class="day meet"></div>
+          <div class="day prop"></div><div class="day prop"></div><div class="day log"></div>
+          <div class="day prop"></div><div class="day prop"></div><div class="day prop"></div><div class="day log"></div>
+          <div class="day prop"></div><div class="day prop"></div><div class="day log"></div>
+          <div class="day prop"></div><div class="day prop"></div><div class="day log"></div>
+          <div class="day meet"></div>
+        </div>
+        <div class="ticks">
+          <span>D0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>D14</span>
+        </div>
+        <div class="legend">
+          <span><i style="background:#c084fc"></i>Meetup: launch + report</span>
+          <span><i style="background:rgba(168,85,247,0.45)"></i>Members propagate</span>
+          <span><i style="background:rgba(125,211,252,0.7)"></i>Portal / log check-in</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <div class="card card-surface"><span class="tag">Day 0</span><h3>Pick</h3><p>Launch one creation, quest, or experiment together while the meetup is streamed.</p></div>
+      <div class="card card-surface"><span class="tag">Days 1 to 13</span><h3>Propagate</h3><p>Carry it into streams, clips, art, music, and group chats across Austin and Cyberia.</p></div>
+      <div class="card card-surface"><span class="tag">Continuous</span><h3>Log</h3><p>Drop short signals into the open portal and watch the shared story evolve.</p></div>
+      <div class="card card-surface"><span class="tag">Day 14</span><h3>Report</h3><p>Look at what landed, how it mutated, and what we want to launch next.</p></div>
+    </div>
+
+    <div class="split">
+      <div class="loop card-surface" style="padding:22px;display:grid;place-items:center">
+        <svg viewBox="0 0 400 380" role="img" aria-label="The OSRI loop: Observe, Self-React, Interact">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path class="arrowhead" d="M0,0 L10,5 L0,10 z"/>
+            </marker>
+          </defs>
+          <path class="arc" d="M238,74 A150,150 0 0 1 330,246" marker-end="url(#ah)"/>
+          <path class="arc" d="M282,318 A150,150 0 0 1 118,318" marker-end="url(#ah)"/>
+          <path class="arc" d="M70,246 A150,150 0 0 1 162,74" marker-end="url(#ah)"/>
+          <circle class="node hot" cx="200" cy="60" r="44"/>
+          <text x="200" y="65" text-anchor="middle">Observe</text>
+          <circle class="node" cx="330" cy="290" r="50"/>
+          <text x="330" y="287" text-anchor="middle">Self-</text>
+          <text x="330" y="307" text-anchor="middle">React</text>
+          <circle class="node" cx="70" cy="290" r="48"/>
+          <text x="70" y="295" text-anchor="middle">Interact</text>
+          <text class="center" x="200" y="198" text-anchor="middle">OSRI</text>
+          <text class="sub" x="200" y="218" text-anchor="middle">cycle of intelligence</text>
+        </svg>
+      </div>
+      <div style="display:grid;gap:14px">
+        <span class="label">Self-aware Plur</span>
+        <h3>The group watches itself learn</h3>
+        <p class="muted">Every intelligent system runs OSRI: observe the world, react internally, and interact back. Streaming and logging our own two-week cycles lets us actually see that loop happen without a boss steering the room.</p>
+        <div class="card-surface" style="padding:18px;font-family:var(--mono);font-size:12px;color:var(--lavender);display:grid;gap:7px">
+          <div><strong style="color:var(--rose)">WHAT WE LOG EACH CYCLE:</strong></div>
+          <div>01. ARTIFACT: what we made and who built it</div>
+          <div>02. CHANNELS: streams, clips, chats, and rooms</div>
+          <div>03. MUTATION: how it changed as it moved</div>
+          <div>04. LEARNINGS: shared openly with every Cyberian cell</div>
+        </div>
+      </div>
+    </div>
+
+    <a class="next" href="#clubs">Next: Clubs &amp; Outposts →</a>
+  </section>
+
+  <!-- CLUBS & OUTPOSTS -->
+  <section class="page wrap" id="clubs" data-page hidden>
+    <div class="page-head">
+      <span class="label">03 · Clubs &amp; Outposts</span>
+      <h2>Outposts get built, not chartered</h2>
+      <p class="lede">ACCRU is the founding Austin club. Anywhere else, anyone can fork this template and start their own Cyberia Club without asking permission.</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="card card-surface"><span class="num">01</span><h3>A room</h3><p>A living room, studio, or patio where you can hang out, make things, and set up a camera.</p></div>
+      <div class="card card-surface"><span class="num">2×</span><h3>A rhythm</h3><p>Twice a month. Often enough to keep momentum, spaced out for two weeks of propagation.</p></div>
+      <div class="card card-surface"><span class="num">01</span><h3>A stream</h3><p>Rule One. Streaming the club connects your room to every other cell in Cyberia.</p></div>
+      <div class="card card-surface"><span class="num">01</span><h3>A quest</h3><p>Leave every meetup with one concrete thing to carry out and report back on.</p></div>
+    </div>
+
+    <div class="split">
+      <div class="org card-glow">
+        <span class="label">Growing -CCRU Network</span>
+        <div class="org-tree">
+          <div class="root">CYBERIA · Decentralized Plur</div>
+          <div class="branch">
+            <div>ACCRU · Austin, TX (Founding Club &amp; Template)</div>
+            <div>CCCRU · Canada (Sister Research Unit)</div>
+            <div>Wider FUTO &amp; Open Cybernetic Circles</div>
+            <div style="color:var(--muted)">Your City · Fork the repo and start a cell</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:14px">
+        <span class="label">Open-source club kit</span>
+        <h3>Fork the portal and make your own</h3>
+        <p class="muted">Everything ACCRU builds (our 140-character signal portal, scrubbable birth timeline, QR onboarding page, and launch notes) is CC0 public domain. Take whatever is useful and mutate it.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/Kat-Stack/cyberian-clubs" target="_blank" rel="noopener">Fork on GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <a class="next" href="#home">Back to Home →</a>
+  </section>
+
+</main>
+
+<div class="join" id="join">
+  <div class="wrap join-inner">
+    <span class="label">Austin · Come Hang</span>
+    <h2>Come make something</h2>
+    <p class="muted" style="max-width:56ch">Tech folks, cyberneticists, artists, filmmakers, musicians, and internet weirdos getting in the same room in Austin. Bring an idea, a camera, or just yourself.</p>
+    <div class="slots">
+      <div class="slot">
+        <b>Founding Launch Mixer</b>
+        Thu Jan 14, 2027 · Austin, TX
+      </div>
+      <a class="slot" href="https://github.com/Kat-Stack/cyberian-clubs" target="_blank" rel="noopener">
+        <b>Open Repo &amp; Portal</b>
+        github.com/Kat-Stack/cyberian-clubs ↗
+      </a>
+      <a class="slot" href="https://thevatstack.substack.com" target="_blank" rel="noopener">
+        <b>Field Writing</b>
+        thevatstack.substack.com ↗
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span><span class="cc0">CC0 / NO IP</span> · CYBERIA BELONGS TO EVERYBODY</span>
+    <span>ACCRU · AUSTIN, TX · CREATE · PROPAGATE · OBSERVE</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var pages = Array.prototype.slice.call(document.querySelectorAll('[data-page]'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.pages a'));
+
+  function show() {
+    var id = (location.hash || '#home').slice(1);
+    if (id === 'join') return;
+    if (!document.getElementById(id) || !document.getElementById(id).hasAttribute('data-page')) {
+      id = 'home';
+    }
+    pages.forEach(function (p) { p.hidden = p.id !== id; });
+    links.forEach(function (a) {
+      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  window.addEventListener('hashchange', function () {
+    if (location.hash !== '#join') {
+      show();
+      window.scrollTo(0, 0);
+    }
+  });
+  show();
+
+  var w = document.getElementById('aword');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (w && !reduce) {
+    var words = ['Applied', 'Austin'];
+    var i = 0;
+    setInterval(function () {
+      w.style.opacity = '0';
+      setTimeout(function () {
+        i = (i + 1) % words.length;
+        w.textContent = words[i];
+        w.style.opacity = '1';
+      }, 300);
+    }, 2600);
+  }
+})();
+</script>
+</body>
+</html>

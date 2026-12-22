@@ -4,7 +4,10 @@ import { eq } from "drizzle-orm";
 import * as schema from "./schema";
 import { chronicles } from "./schema";
 
-const databaseUrl = process.env.DATABASE_URL?.trim() || "file:./cyberia.db";
+const defaultDbUrl = process.env.VERCEL
+  ? "file:/tmp/cyberia.db"
+  : "file:./cyberia.db";
+const databaseUrl = process.env.DATABASE_URL?.trim() || defaultDbUrl;
 const authToken = process.env.DATABASE_AUTH_TOKEN?.trim() || undefined;
 
 const client = createClient({
