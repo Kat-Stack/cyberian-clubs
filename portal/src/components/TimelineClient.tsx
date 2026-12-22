@@ -105,7 +105,6 @@ export default function TimelineClient() {
   const maxIndex = Math.max(0, (data?.chronicles.length ?? 1) - 1);
   const clampedIndex = Math.min(index, maxIndex);
 
-  // Auto-play VCR loop
   useEffect(() => {
     if (!playing || !data || data.chronicles.length <= 1) return;
     const timer = setInterval(() => {
@@ -120,7 +119,6 @@ export default function TimelineClient() {
     return () => clearInterval(timer);
   }, [playing, speedMs, data]);
 
-  // Keyboard shortcuts: ArrowLeft / ArrowRight scrub, Space play/pause, D toggle diff
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (
@@ -200,7 +198,7 @@ export default function TimelineClient() {
   function exportMarkdown() {
     if (!data) return;
     const lines: string[] = [
-      "# CYBERIA // BIRTH TIMELINE & PUBLIC MODIFICATION ARCHIVE (CC0 / NO IP)",
+      "# CYBERIA · BIRTH TIMELINE & PUBLIC ARCHIVE (CC0 / NO IP)",
       "",
       `- **Chronicle Editions:** ${data.stats.totalVersions}`,
       `- **Total Signals:** ${data.stats.totalSignals}`,
@@ -212,7 +210,7 @@ export default function TimelineClient() {
 
     for (const c of data.chronicles) {
       lines.push(
-        `## ${formatVersionTag(c.version)} — ${c.headline}`,
+        `## ${formatVersionTag(c.version)}: ${c.headline}`,
         `*${new Date(c.createdAt).toISOString()} · Model: ${c.model} · Total signals: ${c.signalCount}*`,
         "",
         c.narrative,
@@ -230,7 +228,7 @@ export default function TimelineClient() {
       if (sigs.length > 0) {
         lines.push(`**Triggering Signals (${sigs.length}):**`);
         for (const s of sigs) {
-          lines.push(`- **@${s.handle}** (${s.origin}/${s.kind}): "${s.text}" — ${s.url}`);
+          lines.push(`- **@${s.handle}** (${s.origin}/${s.kind}): "${s.text}" (${s.url})`);
         }
         lines.push("");
       }
@@ -248,58 +246,57 @@ export default function TimelineClient() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* Header */}
-      <header className="border-b border-[#252e46] bg-[#080a0f]/95 backdrop-blur-md sticky top-0 z-30">
+      <header className="border-b border-[rgba(173,136,255,0.24)] bg-[#0a0518]/85 backdrop-blur-md sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="px-2.5 py-1 bg-[#c8ff00] text-[#080a0f] font-display font-bold text-base tracking-wider border border-[#080a0f] shadow-[3px_3px_0_#00f0ff]"
+              className="font-display font-black text-xl tracking-wide text-[#f4eeff]"
             >
-              ← CYBERIA
+              A<span className="galaxy-gradient-text">CCRU</span>
             </Link>
+            <span className="text-[rgba(173,136,255,0.35)]">/</span>
             <div>
-              <h1 className="font-display font-bold text-base sm:text-lg uppercase tracking-[0.14em] text-[#f3f6ff]">
-                BIRTH TIMELINE // PUBLIC VERSION CONTROL
+              <h1 className="font-mono-tech text-xs font-bold uppercase tracking-widest text-[#d8b4fe]">
+                Birth Timeline · Version History
               </h1>
-              <p className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#8f9bb8]">
-                SCRUB EVERY MUTATION · INSPECT DIFFS · OPEN PUBLIC AUDIT LOG
+              <p className="font-mono-tech text-[10px] uppercase tracking-wider text-[#b2a3d4]">
+                Scrub every mutation · inspect diffs · public log
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
+            <Link
+              href="/portal"
+              className="px-3 py-1.5 rounded-md font-mono-tech text-xs font-bold uppercase bg-[#a855f7]/20 text-[#d8b4fe] border border-[rgba(206,173,255,0.45)] hover:bg-[#a855f7]/35 hover:text-white transition-colors"
+            >
+              Signal Portal
+            </Link>
             <button
               type="button"
               onClick={exportMarkdown}
               disabled={!data}
-              className="px-2.5 py-1.5 font-mono-tech text-[11px] font-bold uppercase border border-[#c8ff00]/60 text-[#c8ff00] hover:bg-[#c8ff00] hover:text-[#080a0f] transition-colors cursor-pointer disabled:opacity-40"
+              className="px-2.5 py-1.5 rounded-md font-mono-tech text-[11px] font-bold uppercase border border-[rgba(206,173,255,0.38)] text-[#d8b4fe] hover:bg-[#a855f7]/25 transition-colors cursor-pointer disabled:opacity-40"
             >
-              EXPORT .MD
+              Export .md
             </button>
             <button
               type="button"
               onClick={exportJson}
               disabled={!data}
-              className="px-2.5 py-1.5 font-mono-tech text-[11px] font-bold uppercase border border-[#00f0ff]/60 text-[#00f0ff] hover:bg-[#00f0ff] hover:text-[#080a0f] transition-colors cursor-pointer disabled:opacity-40"
+              className="px-2.5 py-1.5 rounded-md font-mono-tech text-[11px] font-bold uppercase border border-[#7dd3fc]/45 text-[#7dd3fc] hover:bg-[#7dd3fc]/15 transition-colors cursor-pointer disabled:opacity-40"
             >
-              EXPORT .JSON
+              Export .json
             </button>
-            <Link
-              href="/join"
-              className="px-2.5 py-1.5 font-mono-tech text-[11px] uppercase border border-[#252e46] text-[#8f9bb8] hover:text-[#f3f6ff]"
-            >
-              PARTY QR
-            </Link>
           </div>
         </div>
       </header>
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-        {/* VCR TAPE DECK SCRUBBER */}
-        <section className="club-box-acid p-4 sm:p-5 space-y-4">
+        {/* SCRUBBER DECK */}
+        <section className="galaxy-card-glow p-4 sm:p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            {/* Transport controls */}
             <div className="flex items-center gap-1.5 flex-wrap">
               <button
                 type="button"
@@ -308,8 +305,8 @@ export default function TimelineClient() {
                   setIndex(0);
                 }}
                 disabled={clampedIndex === 0}
-                title="Jump to Genesis v00"
-                className="px-2.5 py-1.5 bg-[#080a0f] border border-[#252e46] font-mono-tech text-xs text-[#f3f6ff] hover:border-[#c8ff00] disabled:opacity-35 cursor-pointer"
+                title="Jump to start"
+                className="px-2.5 py-1.5 rounded-md bg-[#0b051a]/80 border border-[rgba(173,136,255,0.28)] font-mono-tech text-xs text-[#f4eeff] hover:border-[#d8b4fe] disabled:opacity-35 cursor-pointer"
               >
                 |◀
               </button>
@@ -321,18 +318,18 @@ export default function TimelineClient() {
                 }}
                 disabled={clampedIndex === 0}
                 title="Previous edition (Left Arrow)"
-                className="px-2.5 py-1.5 bg-[#080a0f] border border-[#252e46] font-mono-tech text-xs text-[#f3f6ff] hover:border-[#c8ff00] disabled:opacity-35 cursor-pointer"
+                className="px-2.5 py-1.5 rounded-md bg-[#0b051a]/80 border border-[rgba(173,136,255,0.28)] font-mono-tech text-xs text-[#f4eeff] hover:border-[#d8b4fe] disabled:opacity-35 cursor-pointer"
               >
-                ◀ PREV
+                ◀ Prev
               </button>
               <button
                 type="button"
                 onClick={togglePlay}
                 disabled={maxIndex === 0}
                 title="Auto-play evolution (Spacebar)"
-                className="club-btn-acid px-4 py-1.5 text-xs"
+                className="galaxy-btn-primary px-4 py-1.5 text-xs"
               >
-                {playing ? "❚❚ PAUSE" : "▶ PLAY BIRTH"}
+                {playing ? "❚❚ Pause" : "▶ Play birth"}
               </button>
               <button
                 type="button"
@@ -342,9 +339,9 @@ export default function TimelineClient() {
                 }}
                 disabled={clampedIndex >= maxIndex}
                 title="Next edition (Right Arrow)"
-                className="px-2.5 py-1.5 bg-[#080a0f] border border-[#252e46] font-mono-tech text-xs text-[#f3f6ff] hover:border-[#c8ff00] disabled:opacity-35 cursor-pointer"
+                className="px-2.5 py-1.5 rounded-md bg-[#0b051a]/80 border border-[rgba(173,136,255,0.28)] font-mono-tech text-xs text-[#f4eeff] hover:border-[#d8b4fe] disabled:opacity-35 cursor-pointer"
               >
-                NEXT ▶
+                Next ▶
               </button>
               <button
                 type="button"
@@ -353,8 +350,8 @@ export default function TimelineClient() {
                   setIndex(maxIndex);
                 }}
                 disabled={clampedIndex >= maxIndex}
-                title="Jump to Latest"
-                className="px-2.5 py-1.5 bg-[#080a0f] border border-[#252e46] font-mono-tech text-xs text-[#f3f6ff] hover:border-[#c8ff00] disabled:opacity-35 cursor-pointer"
+                title="Jump to latest"
+                className="px-2.5 py-1.5 rounded-md bg-[#0b051a]/80 border border-[rgba(173,136,255,0.28)] font-mono-tech text-xs text-[#f4eeff] hover:border-[#d8b4fe] disabled:opacity-35 cursor-pointer"
               >
                 ▶|
               </button>
@@ -362,63 +359,61 @@ export default function TimelineClient() {
               <button
                 type="button"
                 onClick={() => setSpeedMs((s) => (s === 3500 ? 1800 : 3500))}
-                className="ml-1 px-2 py-1.5 bg-[#080a0f] border border-[#252e46] font-mono-tech text-[11px] text-[#00f0ff] cursor-pointer"
+                className="ml-1 px-2.5 py-1.5 rounded-md bg-[#0b051a]/80 border border-[rgba(173,136,255,0.28)] font-mono-tech text-[11px] text-[#7dd3fc] cursor-pointer"
                 title="Playback speed"
               >
-                {speedMs === 3500 ? "1X" : "2X"}
+                {speedMs === 3500 ? "1x" : "2x"}
               </button>
             </div>
 
-            {/* Diff mode switcher */}
-            <div className="flex items-center gap-1 bg-[#080a0f] border border-[#252e46] p-1 font-mono-tech text-[11px] uppercase">
+            <div className="flex items-center gap-1 rounded-lg bg-[#0b051a]/80 border border-[rgba(173,136,255,0.26)] p-1 font-mono-tech text-[11px] uppercase">
               <button
                 type="button"
                 onClick={() => setCompareMode("prev")}
-                className={`px-2.5 py-1 cursor-pointer ${
+                className={`px-2.5 py-1 rounded cursor-pointer ${
                   compareMode === "prev"
-                    ? "bg-[#c8ff00] text-[#080a0f] font-bold"
-                    : "text-[#8f9bb8] hover:text-[#f3f6ff]"
+                    ? "bg-[#a855f7] text-white font-bold"
+                    : "text-[#b2a3d4] hover:text-white"
                 }`}
               >
-                DIFF PREV
+                Diff prev
               </button>
               <button
                 type="button"
                 onClick={() => setCompareMode("genesis")}
-                className={`px-2.5 py-1 cursor-pointer ${
+                className={`px-2.5 py-1 rounded cursor-pointer ${
                   compareMode === "genesis"
-                    ? "bg-[#00f0ff] text-[#080a0f] font-bold"
-                    : "text-[#8f9bb8] hover:text-[#f3f6ff]"
+                    ? "bg-[#7dd3fc] text-[#080412] font-bold"
+                    : "text-[#b2a3d4] hover:text-white"
                 }`}
               >
-                DIFF VS v00
+                Diff vs v00
               </button>
               <button
                 type="button"
                 onClick={() => setCompareMode("off")}
-                className={`px-2.5 py-1 cursor-pointer ${
+                className={`px-2.5 py-1 rounded cursor-pointer ${
                   compareMode === "off"
-                    ? "bg-[#ff2a6d] text-[#080a0f] font-bold"
-                    : "text-[#8f9bb8] hover:text-[#f3f6ff]"
+                    ? "bg-[#f472b6] text-[#080412] font-bold"
+                    : "text-[#b2a3d4] hover:text-white"
                 }`}
               >
-                CLEAN READ
+                Clean read
               </button>
             </div>
           </div>
 
-          {/* Scrubbing Range Slider & Tick Marks */}
           <div className="space-y-2">
-            <div className="flex items-center justify-between font-mono-tech text-[11px] uppercase text-[#8f9bb8]">
-              <span className="text-[#c8ff00] font-bold">
-                TAPE HEAD: {formatVersionTag(currentChronicle?.version ?? 0)} /{" "}
+            <div className="flex items-center justify-between font-mono-tech text-[11px] uppercase text-[#b2a3d4]">
+              <span className="text-[#d8b4fe] font-bold">
+                Position: {formatVersionTag(currentChronicle?.version ?? 0)} /{" "}
                 {formatVersionTag(data?.chronicles[maxIndex]?.version ?? 0)}
               </span>
               <span>
-                {currentChronicle ? formatStamp(currentChronicle.createdAt) : "—"}
+                {currentChronicle ? formatStamp(currentChronicle.createdAt) : ""}
               </span>
-              <span className="hidden sm:inline text-[#00f0ff]">
-                KEYS: ←/→ SCRUB · SPACE PLAY · D DIFF
+              <span className="hidden sm:inline text-[#7dd3fc]">
+                Keys: ←/→ scrub · Space play · D diff
               </span>
             </div>
 
@@ -434,10 +429,9 @@ export default function TimelineClient() {
                 setPlaying(false);
                 setIndex(Number(e.target.value));
               }}
-              className="w-full accent-[#c8ff00] h-2 bg-[#080a0f] cursor-pointer"
+              className="w-full accent-[#c084fc] h-2 bg-[#0b051a] rounded cursor-pointer"
             />
 
-            {/* Clickable version ticks */}
             {data && (
               <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
                 {data.chronicles.map((c, idx) => {
@@ -456,14 +450,14 @@ export default function TimelineClient() {
                           ? "Hidden founding tape (-01)"
                           : `Jump to ${formatVersionTag(c.version)}`
                       }
-                      className={`px-2.5 py-1 font-mono-tech text-[11px] font-bold uppercase border shrink-0 cursor-pointer transition-colors ${
+                      className={`px-2.5 py-1 rounded-md font-mono-tech text-[11px] font-bold uppercase border shrink-0 cursor-pointer transition-colors ${
                         active
                           ? isSecret
-                            ? "bg-[#ffb800] text-[#080a0f] border-[#ffb800]"
-                            : "bg-[#c8ff00] text-[#080a0f] border-[#c8ff00]"
+                            ? "bg-[#f472b6] text-[#080412] border-[#f472b6]"
+                            : "bg-[#a855f7] text-white border-[#d8b4fe]"
                           : isSecret
-                            ? "bg-[#080a0f] text-[#ffb800]/75 border-dashed border-[#ffb800]/50 hover:border-[#ffb800] hover:text-[#ffb800]"
-                            : "bg-[#080a0f] text-[#8f9bb8] border-[#252e46] hover:border-[#00f0ff] hover:text-[#f3f6ff]"
+                            ? "bg-[#0b051a]/80 text-[#f9a8d4]/80 border-dashed border-[#f472b6]/45 hover:border-[#f472b6] hover:text-[#f9a8d4]"
+                            : "bg-[#0b051a]/80 text-[#b2a3d4] border-[rgba(173,136,255,0.24)] hover:border-[#d8b4fe] hover:text-white"
                       }`}
                     >
                       {isSecret ? "★ -01" : formatVersionTag(c.version)}
@@ -480,26 +474,25 @@ export default function TimelineClient() {
           </div>
         </section>
 
-        {/* MAIN STAGE: SCRUBBED CHRONICLE + CAUSAL SIGNALS */}
+        {/* MAIN STAGE */}
         {loading || !currentChronicle ? (
-          <div className="club-box p-12 text-center font-mono-tech text-xs uppercase text-[#8f9bb8]">
-            REWINDING CYBERIA ARCHIVE TAPE...
+          <div className="galaxy-card p-12 text-center font-mono-tech text-xs uppercase text-[#b2a3d4]">
+            Loading Cyberia archive...
           </div>
         ) : (
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* LEFT: Chronicle Diff View */}
-            <div className="lg:col-span-8 club-box-cyan scanlines p-5 sm:p-7 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#252e46] font-mono-tech text-[11px] uppercase text-[#8f9bb8]">
-                <span className="text-[#00f0ff] font-bold">
-                  EDITION {formatVersionTag(currentChronicle.version)} //{" "}
+            <div className="lg:col-span-8 galaxy-card p-5 sm:p-7 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[rgba(173,136,255,0.22)] font-mono-tech text-[11px] uppercase text-[#b2a3d4]">
+                <span className="text-[#d8b4fe] font-bold">
+                  Edition {formatVersionTag(currentChronicle.version)} ·{" "}
                   {currentChronicle.version < 0
-                    ? "EASTER EGG: FOUNDING BRAINSTORM"
+                    ? "Founding brainstorm"
                     : currentChronicle.version === 0
-                      ? "GENESIS BROADCAST"
-                      : `MUTATED BY ${currentChronicle.newSignalCount} NEW SIGNALS`}
+                      ? "Genesis broadcast"
+                      : `Updated by ${currentChronicle.newSignalCount} new signals`}
                 </span>
                 <span>
-                  {currentChronicle.signalCount} CUMULATIVE SIGNALS ·{" "}
+                  {currentChronicle.signalCount} cumulative signals ·{" "}
                   {currentChronicle.model}
                 </span>
               </div>
@@ -513,30 +506,29 @@ export default function TimelineClient() {
               />
             </div>
 
-            {/* RIGHT: Exact Causal Signals that produced this edition */}
             <aside className="lg:col-span-4 space-y-4">
-              <div className="club-box p-4 sm:p-5 space-y-3">
-                <div className="border-b border-[#252e46] pb-2.5">
-                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#ff2a6d] block">
-                    CAUSAL INPUTS
+              <div className="galaxy-card p-4 sm:p-5 space-y-3">
+                <div className="border-b border-[rgba(173,136,255,0.22)] pb-2.5">
+                  <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.18em] text-[#f472b6] block">
+                    Causal inputs
                   </span>
-                  <h3 className="font-display font-bold text-lg uppercase text-[#f3f6ff]">
+                  <h3 className="text-lg font-bold text-[#f4eeff]">
                     {currentChronicle.version < 0
-                      ? "BEFORE SIGNAL ZERO"
+                      ? "Before Signal Zero"
                       : currentChronicle.version === 0
-                        ? "GENESIS SEED (0 SIGNALS)"
-                        : `SIGNALS THAT TRIGGERED ${formatVersionTag(
+                        ? "Genesis seed (0 signals)"
+                        : `Signals behind ${formatVersionTag(
                             currentChronicle.version
                           )} (${triggeringSignals.length})`}
                   </h3>
                 </div>
 
                 {triggeringSignals.length === 0 ? (
-                  <p className="font-mono-tech text-xs text-[#8f9bb8] leading-relaxed">
+                  <p className="font-mono-tech text-xs text-[#b2a3d4] leading-relaxed">
                     {currentChronicle.version < 0
-                      ? "Hidden pre-transmission recorded on the Winter Solstice when Vesper & Vera first sketched Cyberian Clubs and this portal."
+                      ? "Hidden pre-transmission recorded on the Winter Solstice when Vesper and Vera first sketched Cyberian Clubs and this portal."
                       : currentChronicle.version === 0
-                        ? "Edition v00 is the initial open frequency before the first human transmissions arrived."
+                        ? "Edition v00 is the initial open frequency before the first transmissions arrived."
                         : "No individual signal records attached to this edition."}
                   </p>
                 ) : (
@@ -544,24 +536,24 @@ export default function TimelineClient() {
                     {triggeringSignals.map((sig) => (
                       <li
                         key={sig.id}
-                        className="bg-[#080a0f] border border-[#252e46] p-3 space-y-1.5"
+                        className="rounded-lg bg-[#0b051a]/80 border border-[rgba(173,136,255,0.22)] p-3 space-y-1.5"
                       >
                         <div className="flex items-center justify-between gap-2 font-mono-tech text-[11px]">
-                          <span className="text-[#c8ff00] font-bold">
+                          <span className="text-[#d8b4fe] font-bold">
                             @{sig.handle}
                           </span>
-                          <span className="text-[#8f9bb8] uppercase">
+                          <span className="text-[#b2a3d4] uppercase">
                             {sig.origin} · {sig.kind}
                           </span>
                         </div>
-                        <p className="text-sm text-[#f3f6ff] leading-snug">
+                        <p className="text-sm text-[#f4eeff] leading-snug">
                           {sig.text}
                         </p>
                         <a
                           href={sig.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-block font-mono-tech text-[11px] text-[#00f0ff] hover:underline"
+                          className="inline-block font-mono-tech text-[11px] text-[#7dd3fc] hover:underline"
                         >
                           {formatDomain(sig.url)} ↗
                         </a>
@@ -571,23 +563,22 @@ export default function TimelineClient() {
                 )}
               </div>
 
-              {/* Queued signals waiting for next mutation */}
               {data && data.pendingSignals.length > 0 && (
-                <div className="club-box border-[#c8ff00]/50 p-4 space-y-2.5">
-                  <div className="font-mono-tech text-[11px] font-bold uppercase text-[#c8ff00]">
-                    QUEUED FOR NEXT MUTATION ({data.pendingSignals.length} /{" "}
+                <div className="galaxy-card border-[#d8b4fe]/45 p-4 space-y-2.5">
+                  <div className="font-mono-tech text-[11px] font-bold uppercase text-[#d8b4fe]">
+                    Queued for next rewrite ({data.pendingSignals.length} /{" "}
                     {data.stats.threshold})
                   </div>
                   <ul className="space-y-2">
                     {data.pendingSignals.map((sig) => (
                       <li
                         key={sig.id}
-                        className="bg-[#080a0f] border border-[#252e46] px-3 py-2 text-xs space-y-1"
+                        className="rounded-lg bg-[#0b051a]/80 border border-[rgba(173,136,255,0.2)] px-3 py-2 text-xs space-y-1"
                       >
-                        <div className="font-mono-tech text-[10px] text-[#00f0ff]">
+                        <div className="font-mono-tech text-[10px] text-[#7dd3fc]">
                           @{sig.handle} · {sig.origin} · {sig.kind.toUpperCase()}
                         </div>
-                        <p className="text-[#dde4f8]">{sig.text}</p>
+                        <p className="text-[#e9e0ff]">{sig.text}</p>
                       </li>
                     ))}
                   </ul>
@@ -597,24 +588,24 @@ export default function TimelineClient() {
           </section>
         )}
 
-        {/* PUBLIC MODIFICATION LEDGER (OPEN GIT LOG) */}
-        <section className="club-box p-5 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#252e46] pb-3">
+        {/* PUBLIC MODIFICATION LOG */}
+        <section className="galaxy-card p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(173,136,255,0.22)] pb-3">
             <div>
-              <span className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#00f0ff] block">
-                TRANSPARENT PUBLIC AUDIT TRAIL
+              <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.18em] text-[#d8b4fe] block">
+                Open public history
               </span>
-              <h2 className="font-display font-bold text-xl sm:text-2xl uppercase text-[#f3f6ff]">
-                COMPLETE MODIFICATION LOG ({filteredEvents.length})
+              <h2 className="font-display font-extrabold text-xl sm:text-2xl text-[#f4eeff]">
+                Complete modification log ({filteredEvents.length})
               </h2>
             </div>
 
-            <div className="flex items-center border border-[#252e46] bg-[#080a0f] font-mono-tech text-[11px] uppercase">
+            <div className="flex items-center rounded-lg overflow-hidden border border-[rgba(173,136,255,0.24)] bg-[#0b051a]/80 font-mono-tech text-[11px] uppercase">
               {(
                 [
-                  ["all", "ALL EVENTS"],
-                  ["chronicle", "MUTATIONS"],
-                  ["signal", "SIGNALS"],
+                  ["all", "All"],
+                  ["chronicle", "Editions"],
+                  ["signal", "Signals"],
                 ] as const
               ).map(([key, label]) => (
                 <button
@@ -623,8 +614,8 @@ export default function TimelineClient() {
                   onClick={() => setLedgerFilter(key)}
                   className={`px-2.5 py-1.5 cursor-pointer ${
                     ledgerFilter === key
-                      ? "bg-[#c8ff00] text-[#080a0f] font-bold"
-                      : "text-[#8f9bb8] hover:text-[#f3f6ff]"
+                      ? "bg-[#a855f7] text-white font-bold"
+                      : "text-[#b2a3d4] hover:text-white"
                   }`}
                 >
                   {label}
@@ -633,7 +624,7 @@ export default function TimelineClient() {
             </div>
           </div>
 
-          <div className="divide-y divide-[#252e46] max-h-[520px] overflow-y-auto pr-1">
+          <div className="divide-y divide-[rgba(173,136,255,0.18)] max-h-[520px] overflow-y-auto pr-1">
             {filteredEvents.map((ev) => {
               if (ev.type === "chronicle") {
                 const targetIdx =
@@ -642,33 +633,33 @@ export default function TimelineClient() {
                 return (
                   <div
                     key={ev.id}
-                    className={`py-3 px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
-                      isSelected ? "bg-[#c8ff00]/10" : ""
+                    className={`py-3 px-2 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
+                      isSelected ? "bg-[#a855f7]/15" : ""
                     }`}
                   >
                     <div className="flex items-start sm:items-center gap-3 min-w-0">
                       <span
-                        className={`px-2 py-0.5 font-mono-tech text-[11px] font-bold uppercase shrink-0 ${
+                        className={`px-2 py-0.5 rounded font-mono-tech text-[11px] font-bold uppercase shrink-0 ${
                           (ev.version ?? 0) < 0
-                            ? "bg-[#ffb800] text-[#080a0f]"
-                            : "bg-[#c8ff00] text-[#080a0f]"
+                            ? "bg-[#f472b6] text-[#080412]"
+                            : "bg-[#a855f7] text-white"
                         }`}
                       >
                         {(ev.version ?? 0) < 0
-                          ? "★ FOUNDING -01"
-                          : `MUTATION ${formatVersionTag(ev.version ?? 0)}`}
+                          ? "★ Founding -01"
+                          : `Edition ${formatVersionTag(ev.version ?? 0)}`}
                       </span>
                       <div className="min-w-0">
-                        <div className="font-display font-bold text-sm uppercase text-[#f3f6ff] truncate">
+                        <div className="font-bold text-sm text-[#f4eeff] truncate">
                           {ev.headline}
                         </div>
-                        <div className="font-mono-tech text-[10px] text-[#8f9bb8] uppercase">
-                          {formatStamp(ev.timestamp)} · ENGINE: {ev.model} ·{" "}
+                        <div className="font-mono-tech text-[10px] text-[#b2a3d4] uppercase">
+                          {formatStamp(ev.timestamp)} · {ev.model} ·{" "}
                           {(ev.version ?? 0) < 0
-                            ? "SECRET PRE-TRANSMISSION TAPE"
+                            ? "Hidden founding tape"
                             : ev.version === 0
-                              ? "INITIAL SEED"
-                              : `+${ev.newSignalCount} SIGNALS WOVEN`}
+                              ? "Initial seed"
+                              : `+${ev.newSignalCount} signals woven`}
                         </div>
                       </div>
                     </div>
@@ -680,9 +671,9 @@ export default function TimelineClient() {
                           setIndex(targetIdx);
                           window.scrollTo({ top: 0, behavior: "smooth" });
                         }}
-                        className="px-2.5 py-1 font-mono-tech text-[11px] uppercase border border-[#00f0ff] text-[#00f0ff] hover:bg-[#00f0ff] hover:text-[#080a0f] shrink-0 cursor-pointer"
+                        className="px-2.5 py-1 rounded-md font-mono-tech text-[11px] uppercase border border-[#7dd3fc]/50 text-[#7dd3fc] hover:bg-[#7dd3fc]/15 shrink-0 cursor-pointer"
                       >
-                        SCRUB HERE ↑
+                        Scrub here ↑
                       </button>
                     )}
                   </div>
@@ -696,17 +687,17 @@ export default function TimelineClient() {
                   className="py-2.5 px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                 >
                   <div className="flex items-start sm:items-center gap-3 min-w-0">
-                    <span className="px-2 py-0.5 bg-[#141926] border border-[#252e46] text-[#00f0ff] font-mono-tech text-[10px] uppercase shrink-0">
-                      SIGNAL #{sig.id}
+                    <span className="px-2 py-0.5 rounded bg-[#160d2e] border border-[rgba(173,136,255,0.22)] text-[#7dd3fc] font-mono-tech text-[10px] uppercase shrink-0">
+                      Signal #{sig.id}
                     </span>
                     <div className="min-w-0">
-                      <div className="text-sm text-[#dde4f8] break-words">
-                        <span className="font-mono-tech text-xs text-[#c8ff00] mr-2">
+                      <div className="text-sm text-[#e9e0ff] break-words">
+                        <span className="font-mono-tech text-xs text-[#d8b4fe] mr-2">
                           @{sig.handle}
                         </span>
                         {sig.text}
                       </div>
-                      <div className="font-mono-tech text-[10px] text-[#8f9bb8] uppercase flex flex-wrap gap-2">
+                      <div className="font-mono-tech text-[10px] text-[#b2a3d4] uppercase flex flex-wrap gap-2">
                         <span>{formatStamp(ev.timestamp)}</span>
                         <span>·</span>
                         <span>{sig.origin}</span>
@@ -717,17 +708,17 @@ export default function TimelineClient() {
                           href={sig.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[#00f0ff] hover:underline"
+                          className="text-[#7dd3fc] hover:underline"
                         >
                           {formatDomain(sig.url)} ↗
                         </a>
                       </div>
                     </div>
                   </div>
-                  <span className="font-mono-tech text-[10px] uppercase text-[#8f9bb8] shrink-0">
+                  <span className="font-mono-tech text-[10px] uppercase text-[#b2a3d4] shrink-0">
                     {sig.synthesizedInVersion !== null
-                      ? `→ v${String(sig.synthesizedInVersion).padStart(2, "0")}`
-                      : "QUEUED"}
+                      ? `→ ${formatVersionTag(sig.synthesizedInVersion)}`
+                      : "queued"}
                   </span>
                 </div>
               );

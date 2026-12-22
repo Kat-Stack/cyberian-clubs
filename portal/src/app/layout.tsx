@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "CYBERIA CLUB // Open Plur Signal Portal",
+  title: "ACCRU · Cyberia Club",
   description:
-    "Rule 01: You must stream it. Drop a 140-character signal & link into the Plur. Every 5 transmissions, Gemini rewrites the living Chronicle of Cyberia. CC0 / No IP.",
+    "Applied and Austin Cyberian Culture Research Unit. Create. Propagate. Observe. Open 140-character signal portal, living Gemini Chronicle, and scrubbable birth timeline. CC0 / No IP.",
 };
 
 export default function RootLayout({
@@ -22,11 +22,11 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,700..900&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="antialiased selection:bg-[#c8ff00] selection:text-[#080a0f]">
+      <body className="antialiased selection:bg-[#a855f7] selection:text-white">
         {children}
       </body>
     </html>

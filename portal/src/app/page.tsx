@@ -1,5 +1,5 @@
-import PortalClient from "@/components/PortalClient";
+import AccruHomeClient from "@/components/AccruHomeClient";
 
 export default function HomePage() {
-  return <PortalClient />;
+  return <AccruHomeClient />;
 }

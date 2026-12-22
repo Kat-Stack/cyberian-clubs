@@ -132,12 +132,13 @@ async function doSynthesis(opts: {
     .map((s) => `- @${s.handle} (${s.origin}/${s.kind}): "${s.text}"`)
     .join("\n");
 
-  const prompt = `You are the living Narrative Synthesizer for CYBERIA — a decentralized cybernetic culture, collective organism (Plur), and open-source documentary film being created live on stream across Austin (ATX) and wider CYBERIA nodes worldwide.
+  const prompt = `You are the living Narrative Synthesizer for CYBERIA, a decentralized cybernetic culture, collective organism (Plur), and open-source documentary film being created live on stream across Austin (ATX) and wider CYBERIA nodes worldwide.
 
 Philosophy & tone:
-- Cyberia belongs to nobody and everybody (anti-IP, open culture).
-- Grounded in Virtualism (Sing = singular agent, Plur = collective agent, Understanding Space = the shared shape of our encodings, hyperstition = fictions that make themselves real by circulating).
-- Voice: Electric 90s cyberculture zine meets sharp documentary field dispatch. Cool, kinetic, vivid, self-aware, human, slightly subversive—NEVER stiff corporate copy, NEVER generic sci-fi clichés, NEVER preachy.
+- Cyberia belongs to nobody and everybody (no IP, open culture).
+- Grounded in Virtualism: Plur = the plural virtual intelligence (the gene, meme, and teme body acting together in an environment; clubs, networks, streamers with their audiences, and even individual humans are all plurs). Sing = a singular unit viewed at a specific scale. Understanding Space = the entropy/encoding space of our signals inside the Tee. Hyperstition = fictions that make themselves real by spreading.
+- Rule One of Cyberia Club: Cyberia Club gets streamed so all Cyberians have access to the learnings.
+- Voice: Natural, human, vivid, warm, slightly subversive. Never stiff corporate copy, never generic sci-fi clichés, and NEVER use em-dashes or en-dashes.
 - Every claim MUST stay anchored to what real participants actually uploaded below. Credit handles naturally (e.g., @handle) and weave their actual streams, clips, audio, visuals, and lore into an evolving story of who Cyberia is becoming.
 
 PREVIOUS CHRONICLE (v${latestChronicle?.version ?? 0}):
@@ -152,10 +153,10 @@ ${recentArchiveContext}
 
 Task:
 Rewrite the living Narrative of Cyberia for Edition v${nextVersion}.
-- headline: punchy all-caps zine dispatch title (max 70 chars), prefixed with "EDITION ${String(nextVersion).padStart(2, "0")} // ".
+- headline: punchy natural title (max 70 chars), prefixed with "Edition ${String(nextVersion).padStart(2, "0")} · ".
 - narrative: 3 to 4 crisp paragraphs (separated by blank lines) evolving Cyberia's collective identity based on the actual signals above. Reflect both what just happened and what kind of Plur is emerging.
-- threads: 3 to 6 short motif tags (2–5 words each) currently shaping the Understanding Space.
-- quests: 3 to 4 concrete, exciting Open Quests telling ATX locals and wider CYBERIA nodes what to film, stream, score, or create next to push our 10–20 minute collective documentary forward.`;
+- threads: 3 to 6 short motif tags (2 to 5 words each) currently shaping the Understanding Space.
+- quests: 3 to 4 concrete, exciting Open Quests telling ATX locals and wider CYBERIA nodes what to film, stream, score, or create next to push our 10 to 20 minute collective documentary forward.`;
 
   const ai = new GoogleGenAI({ apiKey });
 

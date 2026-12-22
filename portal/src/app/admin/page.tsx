@@ -87,7 +87,7 @@ export default function AdminDeckPage() {
         return;
       }
       setStatusMsg(
-        `⚡ Synthesized Edition v${String(json.chronicle.version).padStart(
+        `Synthesized Edition v${String(json.chronicle.version).padStart(
           2,
           "0"
         )}: ${json.chronicle.headline}`
@@ -120,31 +120,33 @@ export default function AdminDeckPage() {
 
   return (
     <div className="min-h-screen max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-      <div className="flex items-center justify-between gap-4 border-b border-[#252e46] pb-4">
+      <div className="flex items-center justify-between gap-4 border-b border-[rgba(173,136,255,0.24)] pb-4">
         <div>
           <Link
-            href="/"
-            className="font-mono-tech text-xs uppercase text-[#00f0ff] hover:underline"
+            href="/portal"
+            className="font-mono-tech text-xs uppercase text-[#d8b4fe] hover:text-white"
           >
-            ← BACK TO PORTAL
+            ← Back to Portal
           </Link>
-          <h1 className="font-display font-bold text-3xl uppercase text-[#c8ff00] mt-1">
-            CONTROL DECK
+          <h1 className="font-display font-extrabold text-3xl text-[#f4eeff] mt-1">
+            Control Deck
           </h1>
         </div>
         <Link
           href="/join"
-          className="px-3 py-1.5 font-mono-tech text-xs uppercase border border-[#00f0ff] text-[#00f0ff]"
+          className="px-3 py-1.5 rounded-md font-mono-tech text-xs uppercase border border-[#7dd3fc]/50 text-[#7dd3fc]"
         >
-          OPEN PARTY QR
+          Open Party QR
         </Link>
       </div>
 
       {!unlocked ? (
-        <form onSubmit={handleUnlock} className="club-box p-6 max-w-md space-y-4">
-          <p className="font-mono-tech text-xs uppercase text-[#8f9bb8]">
-            ENTER ADMIN_SECRET FROM YOUR .ENV TO TRIGGER MANUAL GEMINI REWRITES
-            OR HIDE SPAM.
+        <form
+          onSubmit={handleUnlock}
+          className="galaxy-card p-6 max-w-md space-y-4"
+        >
+          <p className="font-mono-tech text-xs text-[#b2a3d4]">
+            Enter ADMIN_SECRET to trigger manual Gemini rewrites or hide spam.
           </p>
           <input
             type="password"
@@ -152,57 +154,55 @@ export default function AdminDeckPage() {
             value={secret}
             onChange={(e) => setSecret(e.target.value)}
             placeholder="ADMIN_SECRET"
-            className="w-full bg-[#080a0f] border border-[#252e46] focus:border-[#c8ff00] px-3 py-2 font-mono-tech text-sm text-[#f3f6ff] focus:outline-none"
+            className="w-full rounded-lg bg-[#0b051a]/85 border border-[rgba(173,136,255,0.28)] focus:border-[#d8b4fe] px-3 py-2 font-mono-tech text-sm text-[#f4eeff] focus:outline-none"
           />
-          <button type="submit" className="club-btn-acid px-5 py-2.5 text-sm">
-            UNLOCK DECK
+          <button type="submit" className="galaxy-btn-primary px-5 py-2.5 text-xs">
+            Unlock Deck
           </button>
         </form>
       ) : (
         <div className="space-y-6">
-          {/* Manual Synthesis Box */}
-          <div className="club-box-acid p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="galaxy-card-glow p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="space-y-1">
-              <div className="font-display font-bold text-xl uppercase text-[#f3f6ff]">
-                MANUAL GEMINI NARRATIVE MUTATION
+              <div className="font-display font-bold text-xl text-[#f4eeff]">
+                Manual Gemini Chronicle Rewrite
               </div>
-              <p className="font-mono-tech text-xs text-[#8f9bb8] uppercase">
-                PENDING SIGNALS: {data?.stats.pendingSignals ?? 0} (AUTO
-                THRESHOLD: {data?.stats.threshold ?? 5}) · GEMINI:{" "}
+              <p className="font-mono-tech text-xs text-[#b2a3d4] uppercase">
+                Pending signals: {data?.stats.pendingSignals ?? 0} (auto
+                threshold: {data?.stats.threshold ?? 5}) · Gemini:{" "}
                 {data?.stats.geminiConfigured
                   ? data.stats.geminiModel
-                  : "NOT CONFIGURED"}
+                  : "not configured"}
               </p>
             </div>
             <button
               type="button"
               disabled={busy}
               onClick={triggerSynthesis}
-              className="club-btn-acid px-5 py-3 text-sm shrink-0"
+              className="galaxy-btn-primary px-5 py-3 text-xs shrink-0"
             >
-              {busy ? "SYNTHESIZING..." : "⚡ SYNTHESIZE NOW"}
+              {busy ? "Synthesizing..." : "Synthesize now"}
             </button>
           </div>
 
           {statusMsg && (
-            <div className="p-3 bg-[#c8ff00]/15 border border-[#c8ff00] font-mono-tech text-xs text-[#c8ff00]">
+            <div className="p-3 rounded-lg bg-[#a855f7]/20 border border-[#d8b4fe]/60 font-mono-tech text-xs text-[#f4eeff]">
               {statusMsg}
             </div>
           )}
 
           {errorMsg && (
-            <div className="p-3 bg-[#ff2a6d]/15 border border-[#ff2a6d] font-mono-tech text-xs text-[#ff2a6d]">
-              ERR // {errorMsg}
+            <div className="p-3 rounded-lg bg-[#f472b6]/15 border border-[#f472b6]/60 font-mono-tech text-xs text-[#f9a8d4]">
+              {errorMsg}
             </div>
           )}
 
-          {/* Moderation Table */}
-          <div className="club-box p-4 space-y-3">
-            <h2 className="font-mono-tech text-xs uppercase tracking-widest text-[#00f0ff]">
-              ALL SIGNALS ({data?.signals.length ?? 0})
+          <div className="galaxy-card p-5 space-y-3">
+            <h2 className="font-mono-tech text-xs uppercase tracking-widest text-[#d8b4fe]">
+              All signals ({data?.signals.length ?? 0})
             </h2>
 
-            <div className="divide-y divide-[#252e46]">
+            <div className="divide-y divide-[rgba(173,136,255,0.2)]">
               {data?.signals.map((sig) => (
                 <div
                   key={sig.id}
@@ -212,20 +212,20 @@ export default function AdminDeckPage() {
                 >
                   <div className="space-y-1 min-w-0">
                     <div className="flex items-center gap-2 font-mono-tech text-xs">
-                      <span className="text-[#c8ff00]">@{sig.handle}</span>
-                      <span className="text-[#8f9bb8]">#{sig.id}</span>
-                      <span className="text-[#00f0ff] uppercase">{sig.origin}</span>
-                      <span className="text-[#8f9bb8] uppercase">{sig.kind}</span>
+                      <span className="text-[#d8b4fe]">@{sig.handle}</span>
+                      <span className="text-[#b2a3d4]">#{sig.id}</span>
+                      <span className="text-[#7dd3fc] uppercase">{sig.origin}</span>
+                      <span className="text-[#b2a3d4] uppercase">{sig.kind}</span>
                       {sig.hidden === 1 && (
-                        <span className="text-[#ff2a6d] font-bold">HIDDEN</span>
+                        <span className="text-[#f472b6] font-bold">HIDDEN</span>
                       )}
                     </div>
-                    <p className="text-sm text-[#f3f6ff]">{sig.text}</p>
+                    <p className="text-sm text-[#f4eeff]">{sig.text}</p>
                     <a
                       href={sig.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono-tech text-[11px] text-[#00f0ff] hover:underline break-all"
+                      className="font-mono-tech text-[11px] text-[#7dd3fc] hover:underline break-all"
                     >
                       {sig.url}
                     </a>
@@ -234,13 +234,13 @@ export default function AdminDeckPage() {
                   <button
                     type="button"
                     onClick={() => toggleHide(sig)}
-                    className={`px-3 py-1.5 font-mono-tech text-xs font-bold uppercase border cursor-pointer shrink-0 ${
+                    className={`px-3 py-1.5 rounded-md font-mono-tech text-xs font-bold uppercase border cursor-pointer shrink-0 ${
                       sig.hidden
-                        ? "border-[#c8ff00] text-[#c8ff00]"
-                        : "border-[#ff2a6d] text-[#ff2a6d] hover:bg-[#ff2a6d] hover:text-[#080a0f]"
+                        ? "border-[#7dd3fc] text-[#7dd3fc]"
+                        : "border-[#f472b6] text-[#f472b6] hover:bg-[#f472b6] hover:text-[#080412]"
                     }`}
                   >
-                    {sig.hidden ? "RESTORE" : "HIDE"}
+                    {sig.hidden ? "Restore" : "Hide"}
                   </button>
                 </div>
               ))}
