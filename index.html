@@ -1,204 +1,531 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>ACCRU</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,600..900&family=Spectral:ital,wght@0,400;0,600;1,400&family=Martian+Mono:wdth,wght@87.5,400;87.5,500&display=swap">
-<style>
-/* Layout: a field manual for a frontier research club. Sticky signal-strip nav, one "page" at a time, long-form manifesto columns with mono instrument labels. */
-:root {
-  /* Locked to dark on every device */
-  color-scheme: dark;
-  --bg: #0B1218;
-  --surface: #111B24;
-  --ink: #E4EAF0;
-  --muted: #93A2B1;
-  --line: #233140;
-  --accent: #FF6B3D;
-  --signal: #62B4D2;
-  --display: "Anybody", "Arial Black", Impact, sans-serif;
-  --body: "Spectral", Georgia, "Times New Roman", serif;
-  --mono: "Martian Mono", ui-monospace, Menlo, Consolas, monospace;
-}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ACCRU // Applied &amp; Austin Cyberian Culture Research Unit</title>
+  <meta name="description" content="Create. Propagate. Observe. The founding Austin Cyberian Club — applied cybernetics lived as a creator scene. Rule 01: You must stream it. CC0 / No IP.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,700..900&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080a0f;
+      --surface: #0e121b;
+      --surface-2: #141926;
+      --ink: #f3f6ff;
+      --muted: #8f9bb8;
+      --line: #252e46;
+      --acid: #c8ff00;
+      --cyan: #00f0ff;
+      --hot: #ff2a6d;
+      --amber: #ffb800;
+      --mark: "Anybody", "Arial Black", Impact, sans-serif;
+      --display: "Chakra Petch", "Arial Narrow", sans-serif;
+      --body: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
 
-* { box-sizing: border-box; }
-body {
-  background: var(--bg); color: var(--ink);
-  font-family: var(--body); font-size: 17px; line-height: 1.6; font-optical-sizing: auto;
-}
-a { color: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    * { box-sizing: border-box; }
 
-.wrap {
-  max-width: 1080px; margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 64px;
+    }
 
-/* Nav */
-header.top {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
-  background: var(--bg); border-bottom: 1px solid var(--line);
-}
-header.top .wrap { display: flex; align-items: center; gap: 20px; padding-block: 10px; }
-.brand {
-  font-family: var(--display); font-weight: 900; font-stretch: 150%; font-size: 22px; letter-spacing: 0;
-  text-decoration: none; flex-shrink: 0;
-}
-.brand span { color: var(--accent); }
-nav.pages { overflow-x: auto; min-width: 0; scrollbar-width: none; }
-nav.pages ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
-nav.pages a {
-  display: block; white-space: nowrap; text-decoration: none;
-  font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
-  padding: 8px 10px; color: var(--muted); border-bottom: 2px solid transparent;
-}
-nav.pages a:hover { color: var(--ink); }
-nav.pages a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.032) 1px, transparent 1px),
+        radial-gradient(circle at 12% 0%, rgba(200, 255, 0, 0.08), transparent 40%),
+        radial-gradient(circle at 88% 14%, rgba(255, 42, 109, 0.08), transparent 36%);
+      background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%;
+      background-attachment: fixed;
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+    }
 
-/* Shared type */
-.label {
-  font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
-  color: var(--signal);
-}
-h1, h2, h3 { font-family: var(--display); line-height: .95; margin: 0; text-wrap: balance; }h2 { font-size: clamp(34px, 6.4vw, 68px); font-weight: 900; font-stretch: 112%; text-transform: uppercase; letter-spacing: -.01em; }
-h3 { font-size: 23px; font-weight: 800; font-stretch: 110%; text-transform: uppercase; letter-spacing: 0; line-height: 1.05; }
-p { margin: 0; }
-.prose { max-width: 64ch; display: grid; gap: 1em; }
-.lede { font-size: clamp(20px, 2.6vw, 24px); line-height: 1.45; max-width: 36ch; }
-em.k { font-style: normal; color: var(--accent); }
+    ::selection { background: var(--acid); color: var(--bg); }
+    a { color: inherit; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
 
-main section.page { padding-block: 48px 72px; display: grid; gap: 56px; }
-.page-head { display: grid; gap: 14px; border-bottom: 1px solid var(--line); padding-bottom: 32px; }
+    .wrap {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding-left: max(18px, env(safe-area-inset-left, 0px));
+      padding-right: max(18px, env(safe-area-inset-right, 0px));
+    }
 
-/* Hero */
-.hero { display: grid; gap: 22px; padding-top: 12px; }
-.mark {
-  font-size: clamp(64px, 17vw, 200px); font-weight: 900; font-stretch: 150%; letter-spacing: -.02em; line-height: .85;
-  display: flex; align-items: flex-end;
-}
-.mark .a { color: var(--accent); }
-.expand { font-family: var(--mono); font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 14px; }
-.expand b { color: var(--ink); font-weight: 500; }
-#aword { display: inline-block; min-width: 7ch; color: var(--accent); transition: opacity .35s; }
-.tagline {
-  font-family: var(--display); font-weight: 800; font-stretch: 125%; font-size: clamp(24px, 4.2vw, 40px);
-  text-transform: uppercase; line-height: 1.05; letter-spacing: -.01em;
-}
-.tagline span:nth-child(2) { color: var(--signal); }
-.tagline span:nth-child(3) { color: var(--accent); }
+    /* Top Broadcast Strip */
+    .tape {
+      background: var(--acid);
+      color: var(--bg);
+      border-bottom: 2px solid #000;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 6px 0;
+    }
+    .tape-track {
+      display: inline-flex;
+      animation: ticker 30s linear infinite;
+    }
+    .tape-track:hover { animation-play-state: paused; }
+    .tape-track span { padding-right: 40px; }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
 
-.bridge {
-  border-left: 3px solid var(--accent); padding: 4px 0 4px 20px; max-width: 60ch;
-  font-size: 19px; font-style: italic;
-}
+    /* Sticky Header */
+    header.top {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(8, 10, 15, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    header.top .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 11px;
+      flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 10px; }
+    .brand {
+      display: inline-block;
+      padding: 3px 9px;
+      background: var(--acid);
+      color: var(--bg);
+      font-family: var(--mark);
+      font-weight: 900;
+      font-stretch: 135%;
+      font-size: 18px;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      border: 1.5px solid #000;
+      box-shadow: 3px 3px 0 var(--cyan);
+    }
+    .rec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--hot);
+      border: 1px solid rgba(255, 42, 109, 0.5);
+      background: rgba(255, 42, 109, 0.12);
+      padding: 2px 7px;
+    }
+    .rec-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--hot);
+      animation: blink 1.15s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0.2; } }
 
-/* Index of pages */
-.doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.door { background: var(--surface); padding: 22px; display: grid; gap: 10px; text-decoration: none; align-content: start; }
-.door:hover { background: var(--bg); }
-.door h3 { font-size: 26px; }
-.door p { color: var(--muted); font-size: 15px; }
-.door .go { font-family: var(--mono); font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
+    nav.pages { overflow-x: auto; scrollbar-width: none; }
+    nav.pages ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+    nav.pages a {
+      display: block;
+      white-space: nowrap;
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 7px 11px;
+      color: var(--muted);
+      border: 1px solid transparent;
+      transition: color 120ms, border-color 120ms, background 120ms;
+    }
+    nav.pages a:hover { color: var(--ink); border-color: var(--line); }
+    nav.pages a[aria-current="page"] {
+      color: var(--bg);
+      background: var(--acid);
+      border-color: var(--acid);
+      font-weight: 700;
+    }
 
-/* Principles list */
-.principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px 40px; }
-.principle { display: grid; gap: 8px; align-content: start; border-top: 1px solid var(--line); padding-top: 16px; }
-.principle p { color: var(--muted); }
+    /* Typography & Layout Primitives */
+    main { flex: 1; }
+    section.page { padding-block: 44px 68px; display: grid; gap: 44px; }
+    .page-head { display: grid; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 26px; }
 
-/* Two-col split */
-.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 48px; align-items: start; }
-@media (max-width: 760px) { .split { grid-template-columns: 1fr; gap: 28px; } }
+    .label {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+    h1, h2, h3 { margin: 0; text-wrap: balance; }
+    h2 {
+      font-family: var(--display);
+      font-size: clamp(30px, 5.4vw, 56px);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 0.98;
+      letter-spacing: 0.02em;
+    }
+    h3 {
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.1;
+      letter-spacing: 0.04em;
+    }
+    p { margin: 0; }
+    .lede {
+      font-size: clamp(18px, 2.3vw, 22px);
+      line-height: 1.45;
+      color: #dde4f8;
+      max-width: 48ch;
+    }
+    .muted { color: var(--muted); }
 
-/* Glossary */
-dl.gloss { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 14px 28px; margin: 0; }
-dl.gloss dt { font-family: var(--mono); font-size: 14px; color: var(--accent); padding-top: 3px; }
-dl.gloss dd { margin: 0; }
-@media (max-width: 480px) { dl.gloss { grid-template-columns: 1fr; gap: 4px; } dl.gloss dd { margin-bottom: 12px; } }
+    .box {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      box-shadow: 5px 5px 0 #000;
+    }
+    .box-acid {
+      background: var(--surface);
+      border: 1.5px solid var(--acid);
+      box-shadow: 5px 5px 0 rgba(200, 255, 0, 0.22);
+    }
 
-/* Paths */
-.paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
-.path { border: 1px solid var(--line); background: var(--surface); padding: 22px; display: grid; gap: 10px; align-content: start; }
-.path .glyph { font-family: var(--mono); font-size: 13px; color: var(--signal); }
-.path p { font-size: 15px; color: var(--muted); }
+    /* Hero */
+    .hero { display: grid; gap: 18px; padding-top: 6px; }
+    .mark {
+      font-family: var(--mark);
+      font-size: clamp(66px, 16vw, 184px);
+      font-weight: 900;
+      font-stretch: 145%;
+      letter-spacing: -0.02em;
+      line-height: 0.84;
+    }
+    .mark .a { color: var(--acid); text-shadow: 4px 4px 0 rgba(0, 240, 255, 0.35); }
+    .expand {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      align-items: center;
+    }
+    .expand b { color: var(--ink); font-weight: 500; }
+    #aword {
+      display: inline-block;
+      min-width: 7ch;
+      color: var(--acid);
+      font-weight: 700;
+      transition: opacity 0.3s;
+    }
+    .tagline {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(22px, 3.8vw, 36px);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      line-height: 1.08;
+    }
+    .tagline .t1 { color: var(--ink); }
+    .tagline .t2 { color: var(--cyan); }
+    .tagline .t3 { color: var(--acid); }
 
-ol.code { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: c; max-width: 70ch; }
-ol.code li { counter-increment: c; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); }
-ol.code li::before { content: "§" counter(c); font-family: var(--mono); color: var(--accent); font-size: 14px; padding-top: 4px; }
-ol.code strong { font-family: var(--display); font-size: 18px; font-stretch: 110%; font-weight: 800; text-transform: uppercase; letter-spacing: 0; display: block; line-height: 1.1; margin-bottom: 4px; }
+    /* Rule 01 Callout */
+    .rule-bar {
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 24px;
+      border-left: 4px solid var(--hot);
+      background: rgba(255, 42, 109, 0.08);
+      border-top: 1px solid rgba(255, 42, 109, 0.35);
+      border-right: 1px solid rgba(255, 42, 109, 0.35);
+      border-bottom: 1px solid rgba(255, 42, 109, 0.35);
+    }
+    .rule-bar strong {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--hot);
+      display: block;
+      margin-bottom: 3px;
+    }
+    .rule-bar p { font-size: 16px; color: var(--ink); }
 
-/* Cycle timeline */
-.timeline-box { overflow-x: auto; border: 1px solid var(--line); background: var(--surface); }
-.timeline { min-width: 640px; padding: 24px; display: grid; gap: 16px; }
-.days { display: grid; grid-template-columns: repeat(15, 1fr); gap: 3px; }
-.day { height: 34px; background: var(--line); position: relative; }
-.day.meet { background: var(--accent); }
-.day.prop { background: var(--signal); opacity: .55; }
-.day.log { background: var(--signal); }
-.ticks { display: grid; grid-template-columns: repeat(15, 1fr); gap: 3px; font-family: var(--mono); font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
-.legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 11px 18px;
+      transition: transform 80ms, box-shadow 80ms, background 120ms, color 120ms;
+    }
+    .btn-acid {
+      background: var(--acid);
+      color: var(--bg);
+      border: 1.5px solid #000;
+      box-shadow: 4px 4px 0 var(--cyan);
+    }
+    .btn-acid:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--hot); }
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--cyan);
+      border: 1.5px solid var(--cyan);
+      box-shadow: 4px 4px 0 #000;
+    }
+    .btn-ghost:hover { background: var(--cyan); color: var(--bg); }
 
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
-.step { display: grid; gap: 6px; align-content: start; }
-.step .when { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: .06em; text-transform: uppercase; }
-.step p { font-size: 15px; color: var(--muted); }
+    /* Door Cards */
+    .doors {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .door {
+      padding: 22px;
+      display: grid;
+      gap: 10px;
+      align-content: start;
+      text-decoration: none;
+      transition: border-color 120ms, transform 100ms;
+    }
+    .door:hover { border-color: var(--acid); transform: translate(-2px, -2px); }
+    .door p { color: var(--muted); font-size: 15px; }
+    .door .go {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--acid);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-top: 4px;
+    }
 
-.loop svg { width: 100%; max-width: 420px; height: auto; display: block; }
-.loop .node { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; }
-.loop .node.hot { stroke: var(--accent); stroke-width: 2.5; }
-.loop text { fill: var(--ink); font-family: var(--display); font-weight: 800; font-size: 15px; text-transform: uppercase; }
-.loop text.sub { font-family: var(--mono); font-weight: 500; font-size: 11px; fill: var(--muted); text-transform: none; }
-.loop .arc { fill: none; stroke: var(--signal); stroke-width: 2; }
-.loop .arrowhead { fill: var(--signal); }
-.loop .center { fill: var(--accent); font-size: 16px; }
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .card { padding: 20px; display: grid; gap: 8px; align-content: start; }
+    .card p { font-size: 15px; color: var(--muted); }
+    .card .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--acid);
+      text-transform: uppercase;
+    }
+    .card .num {
+      font-family: var(--mark);
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--acid);
+      line-height: 1;
+    }
 
-table.log { width: 100%; border-collapse: collapse; font-size: 15px; }
-.log-box { overflow-x: auto; }
-table.log th, table.log td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-table.log th { font-family: var(--mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-table.log td:first-child { font-family: var(--mono); font-size: 13px; color: var(--signal); white-space: nowrap; }
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: 36px;
+      align-items: start;
+    }
+    @media (max-width: 760px) { .split { grid-template-columns: 1fr; gap: 24px; } }
 
-/* Clubs */
-.kit { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.kit div { background: var(--surface); padding: 20px; display: grid; gap: 6px; align-content: start; }
-.kit .n { font-family: var(--display); font-weight: 900; font-stretch: 150%; font-size: 38px; color: var(--accent); line-height: 1; }
-.kit p { font-size: 15px; color: var(--muted); }
+    /* Glossary */
+    dl.gloss {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: 12px 24px;
+      margin: 0;
+    }
+    dl.gloss dt {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--acid);
+      padding-top: 2px;
+    }
+    dl.gloss dd { margin: 0; color: #dde4f8; font-size: 15px; }
+    @media (max-width: 500px) {
+      dl.gloss { grid-template-columns: 1fr; gap: 3px; }
+      dl.gloss dd { margin-bottom: 12px; }
+    }
 
-.org { border: 1px solid var(--line); padding: 24px; display: grid; gap: 18px; background: var(--surface); }
-.org-tree { display: grid; gap: 10px; font-family: var(--mono); font-size: 14px; }
-.org-tree .root { color: var(--ink); }
-.org-tree .branch { padding-left: 22px; border-left: 1px solid var(--line); margin-left: 6px; display: grid; gap: 8px; }
-.org-tree .branch div::before { content: "├─ "; color: var(--muted); }
-.org-tree .branch div:last-child::before { content: "└─ "; }
-.org-tree .planned { color: var(--muted); }
+    /* Cycle Timeline */
+    .timeline-box { overflow-x: auto; padding: 22px; }
+    .timeline { min-width: 580px; display: grid; gap: 14px; }
+    .days { display: grid; grid-template-columns: repeat(15, 1fr); gap: 4px; }
+    .day { height: 32px; background: var(--surface-2); border: 1px solid var(--line); }
+    .day.meet { background: var(--acid); border-color: var(--acid); }
+    .day.prop { background: rgba(0, 240, 255, 0.35); border-color: rgba(0, 240, 255, 0.6); }
+    .day.log { background: var(--cyan); border-color: var(--cyan); }
+    .ticks {
+      display: grid;
+      grid-template-columns: repeat(15, 1fr);
+      gap: 4px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .legend i { display: inline-block; width: 11px; height: 11px; margin-right: 6px; vertical-align: -1px; }
 
-.join { background: var(--ink); color: var(--bg); padding-block: 40px; display: grid; gap: 18px; }
-.join-inner { display: grid; gap: 16px; }
-.join .label { color: var(--accent); }
-.join h3 { font-size: clamp(36px, 6vw, 60px); }
-.join p { max-width: 58ch; }
-.slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-.slot { border: 1px dashed currentColor; padding: 14px; font-family: var(--mono); font-size: 13px; opacity: .85; }
-.slot b { display: block; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; font-size: 11px; margin-bottom: 4px; opacity: .7; }
+    /* OSRI SVG */
+    .loop svg { width: 100%; max-width: 360px; height: auto; display: block; }
+    .loop .node { fill: var(--bg); stroke: var(--cyan); stroke-width: 1.75; }
+    .loop .node.hot { stroke: var(--acid); stroke-width: 2.5; }
+    .loop text { fill: var(--ink); font-family: var(--display); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .loop text.sub { font-family: var(--mono); font-size: 10px; fill: var(--muted); text-transform: uppercase; }
+    .loop .arc { fill: none; stroke: var(--hot); stroke-width: 2; }
+    .loop .arrowhead { fill: var(--hot); }
+    .loop .center { fill: var(--acid); font-size: 18px; }
 
-.next { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; text-decoration: none; color: var(--accent); justify-self: start; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+    /* Network Tree */
+    .org { padding: 22px; display: grid; gap: 14px; }
+    .org-tree { display: grid; gap: 8px; font-family: var(--mono); font-size: 13px; }
+    .org-tree .root { color: var(--acid); font-weight: 700; }
+    .org-tree .branch {
+      padding-left: 20px;
+      border-left: 1.5px solid var(--line);
+      margin-left: 6px;
+      display: grid;
+      gap: 8px;
+    }
+    .org-tree .branch div::before { content: "├─ "; color: var(--cyan); }
+    .org-tree .branch div:last-child::before { content: "└─ "; }
 
-footer { border-top: 1px solid var(--line); }
-footer .wrap { padding-block: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .next {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      color: var(--acid);
+      justify-self: start;
+      border-bottom: 1.5px solid var(--acid);
+      padding-bottom: 2px;
+    }
 
-@media (prefers-reduced-motion: reduce) { #aword { transition: none; } }
-</style>
+    /* Join Strip */
+    .join {
+      border-top: 2px solid var(--acid);
+      background: #0b0f18;
+      padding-block: 36px;
+    }
+    .join-inner { display: grid; gap: 16px; }
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .slot {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      text-decoration: none;
+      display: block;
+    }
+    a.slot:hover { border-color: var(--cyan); }
+    .slot b {
+      display: block;
+      color: var(--cyan);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      background: #06080c;
+    }
+    footer .wrap {
+      padding-block: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    footer .cc0 { color: var(--acid); font-weight: 700; }
+
+    @media (prefers-reduced-motion: reduce) {
+      #aword { transition: none; }
+      .tape-track, .rec-dot { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="tape" aria-hidden="true">
+  <div class="tape-track">
+    <span>● RULE 01: YOU MUST STREAM IT /// ACCRU · AUSTIN TX /// CREATE · PROPAGATE · OBSERVE /// NO IP · CC0 · FORK CYBERIA /// LAUNCH MIXER: THU JAN 14, 2027 ///</span>
+    <span>● RULE 01: YOU MUST STREAM IT /// ACCRU · AUSTIN TX /// CREATE · PROPAGATE · OBSERVE /// NO IP · CC0 · FORK CYBERIA /// LAUNCH MIXER: THU JAN 14, 2027 ///</span>
+  </div>
+</div>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#home">A<span>CCRU</span></a>
+    <div class="brand-group">
+      <a class="brand" href="#home">ACCRU</a>
+      <span class="rec-badge"><span class="rec-dot"></span>ON AIR</span>
+    </div>
     <nav class="pages" aria-label="Pages">
       <ul>
         <li><a href="#home">Home</a></li>
-        <li><a href="#culture">Cyberian Culture</a></li>
-        <li><a href="#adventurer">Become an Adventurer</a></li>
-        <li><a href="#method">The Method</a></li>
-        <li><a href="#clubs">Clubs &amp; Outposts</a></li>
+        <li><a href="#culture">Culture</a></li>
+        <li><a href="#method">Method</a></li>
+        <li><a href="#clubs">Outposts</a></li>
       </ul>
     </nav>
   </div>
@@ -206,312 +533,273 @@ footer .wrap { padding-block: 24px; display: flex; flex-wrap: wrap; justify-cont
 
 <main>
 
-<!-- HOME -->
-<section class="page wrap" id="home" data-page>
-  <div class="hero">
-    <span class="label">Austin, Texas · Applied cybernetics social club</span>
-    <h1 class="mark" aria-label="ACCRU"><span class="a">A</span>CCRU</h1>
-    <div class="expand">
-      <span>A = <span id="aword">Applied</span></span>
-      <span><b>Applied Cyberian Culture Research Unit</b></span>
-    </div>
-    <p class="lede">A social club for creators who would rather make culture than consume it. We meet, we make something, we send it out into the world, and we watch where it goes.</p>
-    <p class="tagline"><span>Create.</span> <span>Propagate.</span> <span>Observe.</span></p>
-  </div>
-
-  <p class="bridge">Most people live on surrogates: consuming instead of creating, watching instead of acting. Cyberians choose the real thing. We gather to make, to propagate, and to strive together, because greatness isn't a trait of the few. It's what a network produces when its members stop spectating.</p>
-
-  <div class="doors">
-    <a class="door" href="#culture">
-      <span class="label">01 · Culture</span>
-      <h3>What Cyberians are</h3>
-      <p>A creator tribe that treats its own culture-making as a live experiment.</p>
-      <span class="go">Read →</span>
-    </a>
-    <a class="door" href="#adventurer">
-      <span class="label">02 · Adventurer</span>
-      <h3>How you join in</h3>
-      <p>Stop being a receiver. Become a source. Four ways to step into the arena.</p>
-      <span class="go">Read →</span>
-    </a>
-    <a class="door" href="#method">
-      <span class="label">03 · Method</span>
-      <h3>The two-week cycle</h3>
-      <p>Every meetup launches something. Two weeks later we report what happened.</p>
-      <span class="go">Read →</span>
-    </a>
-    <a class="door" href="#clubs">
-      <span class="label">04 · Clubs</span>
-      <h3>Start an outpost</h3>
-      <p>Anyone can start a Cyberian Club. Outposts get built, not chartered.</p>
-      <span class="go">Read →</span>
-    </a>
-  </div>
-</section>
-
-<!-- CULTURE -->
-<section class="page wrap" id="culture" data-page hidden>
-  <div class="page-head">
-    <span class="label">01 · Cyberian Culture</span>
-    <h2>Applied cybernetics, lived as a social scene</h2>
-    <p class="lede">It isn't a game and it isn't a think tank. It's a tribe of creators and creatives who value production and want to build a better future, and who treat their own culture-making as a live experiment.</p>
-  </div>
-
-  <div class="principles">
-    <div class="principle">
-      <h3>Production over consumption</h3>
-      <p>We are streamers, writers, artists, builders and organizers. The common thread is that we make things. Watching is fine. Making is the point.</p>
-    </div>
-    <div class="principle">
-      <h3>Every meetup is an experiment</h3>
-      <p>Each gathering picks one thing to make and spread: a meme, a bit, a piece of work, an experiment. Members carry it out for two weeks and we see how it travels.</p>
-    </div>
-    <div class="principle">
-      <h3>The research stays quiet</h3>
-      <p>A neutral research layer logs, tracks and reports on the club itself. It doesn't steer. The group studies its own cycle of intelligence while running it.</p>
-    </div>
-    <div class="principle">
-      <h3>Decentralized by design</h3>
-      <p>Anyone can start a Cyberian Club. There is no head office to ask permission from. The whole thing is built to outgrow its founders.</p>
-    </div>
-    <div class="principle">
-      <h3>Shared success</h3>
-      <p>The old clubs worked because members lifted each other: jobs, introductions, collaborations, opportunities. Cyberians play for the tribe, and wins are shared.</p>
-    </div>
-    <div class="principle">
-      <h3>A civilizational drive</h3>
-      <p>The long aim is a futuristic new culture with ambition built in. Discernment in every medium, from great books to great streams. No timidity, no apathy.</p>
-    </div>
-  </div>
-
-  <div class="split">
-    <div style="display:grid;gap:14px">
-      <span class="label">Against the surrogate life</span>
-      <h3>Greatness, made collective</h3>
-    </div>
-    <div class="prose">
-      <p>Most people want more than they have: to be stronger, sharper, more cultured, more successful. Most also spend their days on stand-ins for those things. Games stand in for winning. Feeds stand in for friendship. Watching stands in for doing.</p>
-      <p>Cyberian culture is a way out of the stand-ins. It asks you to take the real swing, in public, with other people, and to accept that striving for excellence means you will sometimes fail. Failure is data. The tribe learns from it.</p>
-      <p>Greatness here isn't a club for the gifted. It's what happens when a network of ordinary, ambitious people stops spectating and starts producing together.</p>
-    </div>
-  </div>
-
-  <div class="split">
-    <div style="display:grid;gap:14px">
-      <span class="label">Field vocabulary</span>
-      <h3>Words you'll hear</h3>
-      <p style="color:var(--muted);font-size:15px">From Virtualism, the framework behind the club's research.</p>
-    </div>
-    <dl class="gloss">
-      <dt>plur</dt><dd>A networked collective organism. A club is a small one.</dd>
-      <dt>sing</dt><dd>An individual. You, before and after you join the plur.</dd>
-      <dt>the tee</dt><dd>The telethetic information environment: the shared world of screens, feeds and signals we all live in.</dd>
-      <dt>temetics</dt><dd>The study of how ideas and units of culture move and mutate through the tee.</dd>
-      <dt>OSRI</dt><dd>Observe, Self-React, Interact. The cycle of intelligence, for a person or a plur.</dd>
-      <dt>outpost</dt><dd>A local Cyberian Club, started by whoever decides to start one.</dd>
-    </dl>
-  </div>
-
-  <a class="next" href="#adventurer">Next: Become an Adventurer →</a>
-</section>
-
-<!-- ADVENTURER -->
-<section class="page wrap" id="adventurer" data-page hidden>
-  <div class="page-head">
-    <span class="label">02 · Become a Cyberian Adventurer</span>
-    <h2>From receiver to source</h2>
-    <p class="lede">Becoming a Cyberian adventurer means you stop being a passive receiver in the tee and become a deliberate source. You step out from behind the screen and into the arena.</p>
-  </div>
-
-  <div class="prose">
-    <p>It's part guild membership, part field research, part frontier settling. You make things for the tribe, not only for yourself. You treat everything you create as a probe into how collective intelligence forms. And you go somewhere new with it.</p>
-  </div>
-
-  <div class="paths">
-    <div class="path">
-      <span class="glyph">PATH / STREAM</span>
-      <h3>Go live</h3>
-      <p>Broadcast the meetups, the experiments and your own work. Cross-pollinate with other streamers in the club.</p>
-    </div>
-    <div class="path">
-      <span class="glyph">PATH / BUILD</span>
-      <h3>Make the thing</h3>
-      <p>Write it, design it, code it, film it. Bring a creation to the meetup and let the tribe carry it out.</p>
-    </div>
-    <div class="path">
-      <span class="glyph">PATH / GUARD</span>
-      <h3>Join the Guard</h3>
-      <p>Represent the tribe at streamer events and competitions, like Safe Zone. Play to win, and share the prize.</p>
-    </div>
-    <div class="path">
-      <span class="glyph">PATH / OUTPOST</span>
-      <h3>Found an outpost</h3>
-      <p>Start a Cyberian Club where you live. No charter needed. See Clubs &amp; Outposts for the kit.</p>
-    </div>
-  </div>
-
-  <div class="split">
-    <div style="display:grid;gap:14px">
-      <span class="label">The adventurer's code</span>
-      <h3>Five commitments</h3>
-    </div>
-    <ol class="code">
-      <li><div><strong>Be a source</strong>Put something into the world every cycle, however small.</div></li>
-      <li><div><strong>Play for the tribe</strong>Your win is the club's win. Lift the people next to you.</div></li>
-      <li><div><strong>Treat it as a probe</strong>Everything you make is also a question about how culture moves. Pay attention to the answer.</div></li>
-      <li><div><strong>Welcome failure</strong>Striving means missing sometimes. A flop that gets logged teaches the plur more than a safe bet.</div></li>
-      <li><div><strong>Leave the screen</strong>Show up in person. The arena is a room full of people, not a comment section.</div></li>
-    </ol>
-  </div>
-
-  <a class="next" href="#method">Next: The Method →</a>
-</section>
-
-<!-- METHOD -->
-<section class="page wrap" id="method" data-page hidden>
-  <div class="page-head">
-    <span class="label">03 · The Method</span>
-    <h2>Make it, spread it, see what happens</h2>
-    <p class="lede">ACCRU runs on a two-week cycle. Each meetup launches one thing. The next meetup reports on where it went.</p>
-  </div>
-
-  <div class="timeline-box" role="img" aria-label="A 14-day cycle: meetup on day 0, propagation days 1 to 13, logging throughout, report and next launch on day 14">
-    <div class="timeline">
-      <div class="days">
-        <div class="day meet"></div>
-        <div class="day prop"></div><div class="day prop"></div><div class="day log"></div><div class="day prop"></div><div class="day prop"></div><div class="day prop"></div><div class="day log"></div>
-        <div class="day prop"></div><div class="day prop"></div><div class="day log"></div><div class="day prop"></div><div class="day prop"></div><div class="day log"></div>
-        <div class="day meet"></div>
+  <!-- HOME -->
+  <section class="page wrap" id="home" data-page>
+    <div class="hero">
+      <span class="label">Austin, TX // Founding Cyberian Club</span>
+      <h1 class="mark" aria-label="ACCRU"><span class="a">A</span>CCRU</h1>
+      <div class="expand">
+        <span>A = <span id="aword">Applied</span></span>
+        <span><b>Cyberian Culture Research Unit</b></span>
       </div>
-      <div class="ticks">
-        <span>D0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>D14</span>
+      <p class="lede">An open cybernetic creator club in Austin. We meet, build something real together, broadcast it into the world, and watch how the network mutates it.</p>
+      <p class="tagline"><span class="t1">Create.</span> <span class="t2">Propagate.</span> <span class="t3">Observe.</span></p>
+    </div>
+
+    <div class="rule-bar">
+      <div>
+        <strong>The One Rule of Cyberian Club</strong>
+        <p>You must stream it—so every local cell and remote Cyberian shares the learnings.</p>
       </div>
-      <div class="legend">
-        <span><i style="background:var(--accent)"></i>Meetup: launch + report</span>
-        <span><i style="background:var(--signal);opacity:.55"></i>Members propagate</span>
-        <span><i style="background:var(--signal)"></i>Log check-in</span>
+      <div class="cta-row">
+        <a class="btn btn-acid" href="#join">Jan 14 Mixer</a>
+        <a class="btn btn-ghost" href="https://github.com/Kat-Stack/cyberian-clubs" target="_blank" rel="noopener">GitHub / Portal ↗</a>
       </div>
     </div>
-  </div>
 
-  <div class="steps">
-    <div class="step"><span class="when">Day 0</span><h3>Pick</h3><p>The meetup chooses one thing to make and spread: a meme, a bit, an experiment. The session is streamed.</p></div>
-    <div class="step"><span class="when">Days 1–13</span><h3>Propagate</h3><p>Members carry it into their own channels, streams and circles, each in their own way.</p></div>
-    <div class="step"><span class="when">Throughout</span><h3>Log</h3><p>The research layer records where it showed up, who picked it up, and how it changed along the way.</p></div>
-    <div class="step"><span class="when">Day 14</span><h3>Report</h3><p>The next meetup opens with what happened. Then it picks the next thing.</p></div>
-  </div>
-
-  <div class="split">
-    <div class="loop">
-      <svg viewBox="0 0 400 380" role="img" aria-label="The OSRI loop: Observe, Self-React, Interact, cycling">
-        <defs>
-          <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-            <path class="arrowhead" d="M0,0 L10,5 L0,10 z"/>
-          </marker>
-        </defs>
-        <path class="arc" d="M238,74 A150,150 0 0 1 330,246" marker-end="url(#ah)"/>
-        <path class="arc" d="M282,318 A150,150 0 0 1 118,318" marker-end="url(#ah)"/>
-        <path class="arc" d="M70,246 A150,150 0 0 1 162,74" marker-end="url(#ah)"/>
-        <circle class="node hot" cx="200" cy="60" r="44"/>
-        <text x="200" y="66" text-anchor="middle">Observe</text>
-        <circle class="node" cx="330" cy="290" r="50"/>
-        <text x="330" y="288" text-anchor="middle">Self-</text>
-        <text x="330" y="310" text-anchor="middle">React</text>
-        <circle class="node" cx="70" cy="290" r="48"/>
-        <text x="70" y="296" text-anchor="middle">Interact</text>
-        <text class="center" x="200" y="200" text-anchor="middle">OSRI</text>
-        <text class="sub" x="200" y="220" text-anchor="middle">cycle of intelligence</text>
-      </svg>
+    <div class="doors">
+      <a class="door box" href="#culture">
+        <span class="label">01 // Culture</span>
+        <h3>Stop spectating. Be a source.</h3>
+        <p>Core ethos, four ways to jump in, and the Virtualist vocabulary behind Cyberia.</p>
+        <span class="go">Enter →</span>
+      </a>
+      <a class="door box" href="#method">
+        <span class="label">02 // Method</span>
+        <h3>The two-week cycle</h3>
+        <p>Every meetup launches an experiment. Fourteen days later we report what mutated.</p>
+        <span class="go">Enter →</span>
+      </a>
+      <a class="door box" href="#clubs">
+        <span class="label">03 // Outposts</span>
+        <h3>Start a Cyberian Club</h3>
+        <p>No head office, no IP. Four ingredients to spin up a cell in your own city.</p>
+        <span class="go">Enter →</span>
+      </a>
     </div>
-    <div class="prose">
-      <span class="label">Why it works this way</span>
-      <h3>The plur studies itself</h3>
-      <p>Every intelligent system runs a loop: it observes the world, reacts internally, and interacts back. A club is no different. The two-week cycle is that loop made visible. We observe how our creation lands, react as a group, and interact with the next round.</p>
-      <p>The research layer is neutral. It records and reports. It does not run campaigns, pick winners, or steer members. What we learn about how ideas move from sources to receivers comes from watching ourselves honestly.</p>
-      <p>Everyone at a meetup knows it is streamed and logged. Being open about the research is part of the culture.</p>
+  </section>
+
+  <!-- CULTURE -->
+  <section class="page wrap" id="culture" data-page hidden>
+    <div class="page-head">
+      <span class="label">01 // Cyberian Culture</span>
+      <h2>Applied cybernetics, lived as a scene</h2>
+      <p class="lede">Most people live on surrogates—scrolling instead of making, watching instead of swinging. Cyberians choose the real thing, in public, as a network.</p>
     </div>
-  </div>
 
-  <div style="display:grid;gap:16px">
-    <span class="label">What gets logged each cycle</span>
-    <div class="log-box">
-      <table class="log">
-        <thead><tr><th>Field</th><th>What it records</th></tr></thead>
-        <tbody>
-          <tr><td>artifact</td><td>The thing the meetup chose to make, and who made it</td></tr>
-          <tr><td>channels</td><td>Where members took it: streams, posts, group chats, in person</td></tr>
-          <tr><td>pickup</td><td>Who outside the club repeated, remixed or responded to it</td></tr>
-          <tr><td>mutation</td><td>How it changed as it moved, and which version spread furthest</td></tr>
-          <tr><td>notes</td><td>What the group noticed, felt and would try differently</td></tr>
-        </tbody>
-      </table>
+    <div class="grid-2">
+      <div class="card box">
+        <span class="tag">01 / Production</span>
+        <h3>Make over consume</h3>
+        <p>Streamers, engineers, artists, filmmakers, writers. Watching is fine; shipping is the point.</p>
+      </div>
+      <div class="card box">
+        <span class="tag">02 / Live Lab</span>
+        <h3>Every meetup ships</h3>
+        <p>Each gathering picks one creation or experiment to send into the world. Flops count as data.</p>
+      </div>
+      <div class="card box">
+        <span class="tag">03 / Open Plur</span>
+        <h3>Decentralized &amp; no IP</h3>
+        <p>Cyberia belongs to nobody and everybody. Fork the tools, remix the mythos, outgrow the founders.</p>
+      </div>
+      <div class="card box">
+        <span class="tag">04 / Shared Wins</span>
+        <h3>Play for the tribe</h3>
+        <p>Collaborations, streams, prizes, and opportunities flow back into the people building beside you.</p>
+      </div>
     </div>
-  </div>
 
-  <a class="next" href="#clubs">Next: Clubs &amp; Outposts →</a>
-</section>
-
-<!-- CLUBS -->
-<section class="page wrap" id="clubs" data-page hidden>
-  <div class="page-head">
-    <span class="label">04 · Clubs &amp; Outposts</span>
-    <h2>Outposts get built, not chartered</h2>
-    <p class="lede">ACCRU is the Austin club. Anywhere else, anyone can start a Cyberian Club. You don't need permission. You need a few people and a rhythm.</p>
-  </div>
-
-  <div style="display:grid;gap:16px">
-    <span class="label">The outpost kit</span>
-    <div class="kit">
-      <div><span class="n">1</span><h3>A place</h3><p>A living room, a bar back room, a studio. Somewhere you can make noise and set up a camera.</p></div>
-      <div><span class="n">2×</span><h3>A rhythm</h3><p>Twice a month. Often enough to keep momentum, spaced enough for two weeks of propagation.</p></div>
-      <div><span class="n">1</span><h3>A stream</h3><p>Broadcast every meetup. The stream is how the outpost talks to the rest of the network.</p></div>
-      <div><span class="n">1</span><h3>A thing to spread</h3><p>Leave every meetup with one creation to carry out. Report back next time.</p></div>
-    </div>
-  </div>
-
-  <div class="split">
-    <div class="org">
-      <span class="label">Structure (in development)</span>
-      <div class="org-tree">
-        <div class="root">Cyberian Institute for Cybernetic Social Research</div>
-        <div class="branch">
-          <div>ACCRU · Applied Cyberian Culture Research Unit</div>
-          <div>Cyberian Clubs · the decentralized outpost network</div>
-          <div class="planned">Outpost Building summit · inaugural, planned</div>
+    <div style="display:grid;gap:16px">
+      <span class="label">Four ways into the arena</span>
+      <div class="grid-4">
+        <div class="card box">
+          <span class="tag">Stream</span>
+          <h3>Go live</h3>
+          <p>Broadcast the meetups, process, and edits. Cross-pollinate with other Cyberian nodes.</p>
+        </div>
+        <div class="card box">
+          <span class="tag">Build</span>
+          <h3>Make the thing</h3>
+          <p>Code, music, film, visuals, lore. Drop a raw piece and let the Plur carry it further.</p>
+        </div>
+        <div class="card box">
+          <span class="tag">Guard</span>
+          <h3>Compete together</h3>
+          <p>Show up as a collective at streamer fests and live competitions. Play to win; share the pool.</p>
+        </div>
+        <div class="card box">
+          <span class="tag">Outpost</span>
+          <h3>Seed a cell</h3>
+          <p>Start a Cyberian Club where you live. Outposts get built, not chartered.</p>
         </div>
       </div>
     </div>
-    <div class="prose">
-      <span class="label">How it fits together</span>
-      <h3>The Cyberian Institute</h3>
-      <p>The Institute is the planned home for the research and the network. ACCRU is its flagship club and research unit in Austin. Cyberian Clubs is the wider network of outposts.</p>
-      <p>Outposts aren't official chapters. They run themselves. The Institute's job is to support them: sharing what the research learns, connecting outposts to each other, and, as it grows, helping fund clubs that are doing good work.</p>
-      <p>The first big gathering of outposts is planned as an Outpost Building summit.</p>
-    </div>
-  </div>
 
-  <a class="next" href="#home">Back to the start →</a>
-</section>
+    <div class="split">
+      <div style="display:grid;gap:10px">
+        <span class="label">Virtualist field notes</span>
+        <h3>Words you'll hear</h3>
+        <p class="muted" style="font-size:15px">Vocabulary for how information organisms organize in the internet age.</p>
+      </div>
+      <dl class="gloss box" style="padding:22px">
+        <dt>Sing</dt><dd>A singular virtual intelligence acting as one agent—you, a streamer, or even a whole Plur viewed from a higher scale.</dd>
+        <dt>Plur</dt><dd>A plural collective organism acting with shared coherence: a club, scene, colony, or network.</dd>
+        <dt>Understanding Space</dt><dd>The entropy/encoding space of our signals—our living shape inside the Tee.</dd>
+        <dt>The Tee</dt><dd>The teleological space where information organisms live, mutate, and propagate.</dd>
+        <dt>Hyperstition</dt><dd>A fiction that makes itself real by circulating until people act it into existence.</dd>
+        <dt>OSRI</dt><dd>Observe, Self-React, Interact—the intelligence loop of a Sing or a Plur.</dd>
+      </dl>
+    </div>
+
+    <a class="next" href="#method">Next: The Method →</a>
+  </section>
+
+  <!-- METHOD -->
+  <section class="page wrap" id="method" data-page hidden>
+    <div class="page-head">
+      <span class="label">02 // The Method</span>
+      <h2>Make it, spread it, watch it mutate</h2>
+      <p class="lede">ACCRU runs on a two-week rhythm. Every meetup launches a collective probe; fourteen days later we inspect where it traveled.</p>
+    </div>
+
+    <div class="timeline-box box" role="img" aria-label="14-day cycle: Day 0 launch meetup, Days 1-13 propagation and signal logging, Day 14 report and next launch">
+      <div class="timeline">
+        <div class="days">
+          <div class="day meet"></div>
+          <div class="day prop"></div><div class="day prop"></div><div class="day log"></div>
+          <div class="day prop"></div><div class="day prop"></div><div class="day prop"></div><div class="day log"></div>
+          <div class="day prop"></div><div class="day prop"></div><div class="day log"></div>
+          <div class="day prop"></div><div class="day prop"></div><div class="day log"></div>
+          <div class="day meet"></div>
+        </div>
+        <div class="ticks">
+          <span>D0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>D14</span>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--acid)"></i>Meetup: launch + report</span>
+          <span><i style="background:rgba(0,240,255,0.45)"></i>Nodes propagate</span>
+          <span><i style="background:var(--cyan)"></i>Portal / log synthesis</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <div class="card box"><span class="tag">Day 0</span><h3>Pick</h3><p>Launch one creation, quest, or experiment live on stream.</p></div>
+      <div class="card box"><span class="tag">Days 1–13</span><h3>Propagate</h3><p>Carry it into streams, clips, art, music, and group chats across ATX &amp; Cyberia.</p></div>
+      <div class="card box"><span class="tag">Continuous</span><h3>Log</h3><p>Drop 140-char signals into the open portal; watch the living Chronicle rewrite itself.</p></div>
+      <div class="card box"><span class="tag">Day 14</span><h3>Report</h3><p>Review what landed, what mutated, and what we launch next.</p></div>
+    </div>
+
+    <div class="split">
+      <div class="loop box" style="padding:22px;display:grid;place-items:center">
+        <svg viewBox="0 0 400 380" role="img" aria-label="The OSRI loop: Observe, Self-React, Interact">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path class="arrowhead" d="M0,0 L10,5 L0,10 z"/>
+            </marker>
+          </defs>
+          <path class="arc" d="M238,74 A150,150 0 0 1 330,246" marker-end="url(#ah)"/>
+          <path class="arc" d="M282,318 A150,150 0 0 1 118,318" marker-end="url(#ah)"/>
+          <path class="arc" d="M70,246 A150,150 0 0 1 162,74" marker-end="url(#ah)"/>
+          <circle class="node hot" cx="200" cy="60" r="44"/>
+          <text x="200" y="65" text-anchor="middle">Observe</text>
+          <circle class="node" cx="330" cy="290" r="50"/>
+          <text x="330" y="287" text-anchor="middle">Self-</text>
+          <text x="330" y="307" text-anchor="middle">React</text>
+          <circle class="node" cx="70" cy="290" r="48"/>
+          <text x="70" y="295" text-anchor="middle">Interact</text>
+          <text class="center" x="200" y="198" text-anchor="middle">OSRI</text>
+          <text class="sub" x="200" y="218" text-anchor="middle">cycle of intelligence</text>
+        </svg>
+      </div>
+      <div style="display:grid;gap:14px">
+        <span class="label">Self-aware Plur</span>
+        <h3>The organism watches itself wake up</h3>
+        <p class="muted">Every intelligent system runs OSRI: observe the world, self-react internally, interact back. Streaming and logging our own two-week cycles makes that loop visible—turning raw entropy into shared culture without a central boss steering the room.</p>
+        <div class="box" style="padding:16px;font-family:var(--mono);font-size:12px;color:var(--cyan);display:grid;gap:6px">
+          <div><strong style="color:var(--acid)">LOGGED EVERY CYCLE:</strong></div>
+          <div>01. ARTIFACT — what we shipped &amp; who built it</div>
+          <div>02. CHANNELS — streams, clips, chats, rooms</div>
+          <div>03. MUTATION — how the signal changed as it traveled</div>
+          <div>04. LEARNINGS — open to every Cyberian cell</div>
+        </div>
+      </div>
+    </div>
+
+    <a class="next" href="#clubs">Next: Clubs &amp; Outposts →</a>
+  </section>
+
+  <!-- CLUBS & OUTPOSTS -->
+  <section class="page wrap" id="clubs" data-page hidden>
+    <div class="page-head">
+      <span class="label">03 // Clubs &amp; Outposts</span>
+      <h2>Outposts get built, not chartered</h2>
+      <p class="lede">ACCRU is the founding Austin cell. Anywhere else, anyone can fork this template and spin up a Cyberian Club—no permission needed.</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="card box"><span class="num">01</span><h3>A room</h3><p>Living room, studio, back patio—anywhere you can talk, build, and set up a camera.</p></div>
+      <div class="card box"><span class="num">2×</span><h3>A rhythm</h3><p>Twice a month. Fast enough for momentum, spaced for two weeks of propagation.</p></div>
+      <div class="card box"><span class="num">01</span><h3>A stream</h3><p>Rule 01. Broadcasting connects your local room to every other cell in Cyberia.</p></div>
+      <div class="card box"><span class="num">01</span><h3>A quest</h3><p>Leave every meetup with one concrete creation to carry out and report back on.</p></div>
+    </div>
+
+    <div class="split">
+      <div class="org box-acid">
+        <span class="label">Growing -CCRU Network</span>
+        <div class="org-tree">
+          <div class="root">CYBERIA // Decentralized Plur</div>
+          <div class="branch">
+            <div>ACCRU · Austin, TX (Founding Club &amp; Template)</div>
+            <div>CCCRU · Canada (Sister Research Unit)</div>
+            <div>Wider FUTO &amp; Open Cybernetic Circles</div>
+            <div style="color:var(--muted)">Your City · Fork the repo &amp; go live</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:14px">
+        <span class="label">Open-source club kit</span>
+        <h3>Fork the portal &amp; run your own</h3>
+        <p class="muted">Everything ACCRU builds—our Gemini-powered 140-char signal portal, scrubbable birth timeline, QR onboarding screen, and launch playbooks—is CC0 public domain.</p>
+        <div class="cta-row">
+          <a class="btn btn-acid" href="https://github.com/Kat-Stack/cyberian-clubs" target="_blank" rel="noopener">Fork on GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <a class="next" href="#home">Back to Home →</a>
+  </section>
 
 </main>
 
 <div class="join" id="join">
   <div class="wrap join-inner">
-    <span class="label">Join the Austin club</span>
-    <h3>Come make something</h3>
-    <p>ACCRU meets in Austin twice a month. Bring a project, a camera, or just yourself. Every meetup is live, and every meetup sends something out into the world.</p>
+    <span class="label">Austin // Signal Floor</span>
+    <h2>Come make something</h2>
+    <p class="muted" style="max-width:56ch">Tech builders, cyberneticists, artists, filmmakers, musicians, and internet weirdos colliding in Austin. Bring a camera, an idea, or just yourself.</p>
     <div class="slots">
-      <div class="slot"><b>Next meetup</b>Date and venue to be announced</div>
-      <div class="slot"><b>Stream</b>Channel link coming soon</div>
-      <div class="slot"><b>Writing</b>thevatstack.substack.com</div>
+      <div class="slot">
+        <b>Founding Launch Mixer</b>
+        Thu Jan 14, 2027 · Austin, TX
+      </div>
+      <a class="slot" href="https://github.com/Kat-Stack/cyberian-clubs" target="_blank" rel="noopener">
+        <b>Open Repo &amp; Portal</b>
+        github.com/Kat-Stack/cyberian-clubs ↗
+      </a>
+      <a class="slot" href="https://thevatstack.substack.com" target="_blank" rel="noopener">
+        <b>Field Writing</b>
+        thevatstack.substack.com ↗
+      </a>
     </div>
   </div>
 </div>
 
 <footer>
   <div class="wrap">
-    <span>ACCRU · Austin, TX</span>
-    <span>Create. Propagate. Observe.</span>
+    <span><span class="cc0">CC0 / NO IP</span> — CYBERIA BELONGS TO EVERYBODY</span>
+    <span>ACCRU · AUSTIN, TX · CREATE · PROPAGATE · OBSERVE</span>
   </div>
 </footer>
 
@@ -519,30 +807,43 @@ footer .wrap { padding-block: 24px; display: flex; flex-wrap: wrap; justify-cont
 (function () {
   var pages = Array.prototype.slice.call(document.querySelectorAll('[data-page]'));
   var links = Array.prototype.slice.call(document.querySelectorAll('nav.pages a'));
+
   function show() {
     var id = (location.hash || '#home').slice(1);
-    if (!document.getElementById(id) || !document.getElementById(id).hasAttribute('data-page')) id = 'home';
+    if (id === 'join') return;
+    if (!document.getElementById(id) || !document.getElementById(id).hasAttribute('data-page')) {
+      id = 'home';
+    }
     pages.forEach(function (p) { p.hidden = p.id !== id; });
     links.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
-    var cur = document.querySelector('nav.pages a[aria-current]');
-    if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
-  window.addEventListener('hashchange', function () { show(); window.scrollTo(0, 0); });
+
+  window.addEventListener('hashchange', function () {
+    if (location.hash !== '#join') {
+      show();
+      window.scrollTo(0, 0);
+    }
+  });
   show();
 
   var w = document.getElementById('aword');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (w && !reduce) {
-    var words = ['Applied', 'Austin'], i = 0;
+    var words = ['Applied', 'Austin'];
+    var i = 0;
     setInterval(function () {
-      w.style.opacity = 0;
-      setTimeout(function () { i = (i + 1) % words.length; w.textContent = words[i]; w.style.opacity = 1; }, 350);
+      w.style.opacity = '0';
+      setTimeout(function () {
+        i = (i + 1) % words.length;
+        w.textContent = words[i];
+        w.style.opacity = '1';
+      }, 300);
     }, 2600);
   }
 })();
 </script>
-
-</body></html>
+</body>
+</html>
