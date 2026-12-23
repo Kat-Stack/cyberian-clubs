@@ -31,17 +31,6 @@ export function getSynthesisThreshold(): number {
   return DEFAULT_SYNTHESIS_THRESHOLD;
 }
 
-export const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
-
-const DEPRECATED_GEMINI_MODELS = new Set([
-  "gemini-2.5-flash",
-  "models/gemini-2.5-flash",
-]);
-
 export function getGeminiModel(): string {
-  const configured = process.env.GEMINI_MODEL?.trim();
-  if (!configured || DEPRECATED_GEMINI_MODELS.has(configured)) {
-    return DEFAULT_GEMINI_MODEL;
-  }
-  return configured;
+  return process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
 }

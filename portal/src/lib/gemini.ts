@@ -164,6 +164,7 @@ Rewrite the living Narrative of Cyberia for Edition v${nextVersion}.
     model: modelName,
     contents: prompt,
     config: {
+      temperature: 0.9,
       responseMimeType: "application/json",
       responseSchema: {
         type: Type.OBJECT,
