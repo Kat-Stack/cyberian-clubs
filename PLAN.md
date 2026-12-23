@@ -24,7 +24,7 @@ CyberiaClubs/
 ### Tech Stack
 - **Frontend & API:** Next.js (App Router, TypeScript, Tailwind CSS)
 - **Database:** Drizzle ORM + LibSQL/SQLite (zero-config local file in dev; 1-env-var swap to Turso for cloud deploy, or persistent disk on Railway/Fly/VPS)
-- **Narrative Engine:** Google Gemini API (`@google/genai`) — `gemini-2.5-flash` (fast/low-cost) or `gemini-2.5-pro` (deeper synthesis), configurable via env var
+- **Narrative Engine:** Google Gemini API (`@google/genai`) — `gemini-3.5-flash-lite` (default, fast/low-cost), configurable via `GEMINI_MODEL` env var
 
 ### MVP Features (Must Ship Before Jan 14)
 1. **The Living Chronicle ("Narrative of Cyberia"):**
